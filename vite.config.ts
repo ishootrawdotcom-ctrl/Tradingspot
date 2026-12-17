@@ -50,24 +50,13 @@ function velaPinetsWorker(): Plugin {
     };
 }
 
-/**
- * App name in index.html: «Outliners Charts» locally, «Outliners View» in the Outliners build.
- */
-function appIdentity(outliners: boolean): Plugin {
-    const [title, subtitle] = outliners ? ['Outliners View', 'View'] : ['Outliners Charts', 'Charts'];
-    return {
-        name: 'oc-app-identity',
-        transformIndexHtml: (html) => html.replaceAll('%OC_APP_TITLE%', title).replaceAll('%OC_APP_SUBTITLE%', subtitle),
-    };
-}
-
 // `vite build --mode outliners` (npm run build:outliners) builds the app that the Outliners
-// platform serves at /ov-app/ as «Outliners View» (state in the user's account, alerts on the
+// platform serves at /ov-app/ (same «Outliners Charts» name; state in the user's account, alerts on the
 // server, M2/FX from Outliners' backend): see src/cloud/config.ts.
 export default defineConfig(({ mode }) => ({
     base: mode === 'outliners' ? '/ov-app/' : '/',
     // macroData: M2 and exchange rates for ECONOMICS:/FX:/FX_IDC: symbols (server/macro.ts).
-    plugins: [velaPinetsWorker(), macroData(), appIdentity(mode === 'outliners')],
+    plugins: [velaPinetsWorker(), macroData()],
     define: {
         'import.meta.env.VITE_OUTLINERS_CLOUD': JSON.stringify(mode === 'outliners' ? '1' : ''),
         'import.meta.env.VITE_OUTLINERS_API': JSON.stringify('/api/outliners-view'),

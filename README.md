@@ -89,9 +89,9 @@ Licencias: [docs/LICENCIAS.md](docs/LICENCIAS.md)
 7. *Guardar* en **Mis indicadores**.
 8. Cerrar el navegador, volver a abrir <http://localhost:5173>: todo sigue ahí.
 
-## Modo Outliners («Outliners View»)
+## Modo Outliners
 
-La misma app se sirve dentro de la plataforma Outliners como **Outliners View** (web y app
+La misma app se sirve dentro de la plataforma Outliners como **Outliners Charts** (web y app
 móvil). `npm run build:outliners` compila ese modo (`vite build --mode outliners`, base
 `/ov-app/`), y Outliners lo integra con su script `scripts/outliners-view/build.mjs` a partir
 de un commit de este repositorio. En ese modo:

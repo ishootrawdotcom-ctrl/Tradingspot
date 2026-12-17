@@ -319,7 +319,7 @@ export function registerAlerts(): void {
                 ? 'Tus alertas de precio se guardan en tu cuenta y las evalúan los servidores de Outliners: te avisan con una notificación aunque cierres la app (activa las notificaciones de Outliners en este navegador o en la app). También puedes crear una alerta con clic derecho sobre el gráfico.'
                 : 'Las alertas se evalúan en este navegador: solo funcionan mientras Outliners Charts esté abierto. También puedes crear una alerta con clic derecho sobre el gráfico.' }));
             const indRow = h('label.oc-check', {}, indToggle, h('span', { text: CLOUD
-                ? 'Notificar también las alertas de los indicadores (alertcondition / alert; solo con Outliners View abierto)'
+                ? 'Notificar también las alertas de los indicadores (alertcondition / alert; solo con Outliners Charts abierto)'
                 : 'Notificar también las alertas de los indicadores (alertcondition / alert)' }));
             body.append(form, info, h('h4.oc-sub', { text: 'Alertas' }), list, indRow, h('h4.oc-sub', { text: 'Historial' }), logEl, h('div.oc-row', {}, permBtn));
 

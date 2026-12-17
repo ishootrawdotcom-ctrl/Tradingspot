@@ -27,8 +27,8 @@ async function start(): Promise<void> {
             setInitialEventId(await hydrateAlerts());
         } catch (err) {
             const status = err instanceof ApiError ? err.status : 0;
-            if (status === 401) return bootError('Inicia sesión en Outliners para usar Outliners View.', false);
-            if (status === 403) return bootError('Tu cuenta no tiene acceso a Outliners View.', false);
+            if (status === 401) return bootError('Inicia sesión en Outliners para usar Outliners Charts.', false);
+            if (status === 403) return bootError('Tu cuenta no tiene acceso a Outliners Charts.', false);
             return bootError('No se pudo cargar tu espacio de trabajo. Revisa tu conexión.', true);
         }
     }
