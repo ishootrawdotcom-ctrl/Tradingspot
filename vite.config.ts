@@ -50,11 +50,18 @@ function velaPinetsWorker(): Plugin {
     };
 }
 
+// OC_BASE: the folder the app is served from. '/' locally (npm run dev, INICIAR.bat); the
+// GitHub Pages build (npm run build:pages) uses '/outliners-charts/'. OC_STATIC marks a build
+// with no local server behind it (no macro data).
+const BASE = process.env.OC_BASE ?? '/';
+
 export default defineConfig({
+    base: BASE,
     // macroData: M2 and exchange rates for ECONOMICS:/FX:/FX_IDC: symbols (server/macro.ts).
     plugins: [velaPinetsWorker(), macroData()],
     define: {
         __APP_VERSION__: JSON.stringify(readVersion('./package.json')),
+        __STATIC_BUILD__: JSON.stringify(process.env.OC_STATIC === '1'),
         __PINETS_VERSION__: JSON.stringify(versionOf('pinets')),
         __VELA_VERSION__: JSON.stringify(versionOf('@luxalgo/vela')),
         __VELA_PINETS_VERSION__: JSON.stringify(versionOf('@luxalgo/vela-pinets')),

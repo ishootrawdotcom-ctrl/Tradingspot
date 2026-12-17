@@ -96,4 +96,12 @@ if (bootNotice) ws.toast(bootNotice.message, bootNotice.kind, 6000);
 
 void ws.chart.ready().then(() => document.getElementById('oc-splash')?.remove());
 
+// Installable app (PWA): the service worker only caches the app's own files. Not in
+// development (npm run dev), where it would serve stale code.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch((err: unknown) => console.warn('[pwa] service worker', err));
+    });
+}
+
 (window as unknown as { __ws: VelaWorkspace }).__ws = ws;

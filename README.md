@@ -32,7 +32,24 @@ npm run dev
 > **http://localhost:5173** (no por `127.0.0.1:5173`, que el navegador trata como otro sitio)
 > y usa **Copia de seguridad** (icono de la barra superior) para llevar tu configuración a otro equipo.
 
-## Qué incluye
+## Versión web e instalable (PWA)
+
+Además de la versión local, la app se puede publicar gratis en **GitHub Pages** y usar desde
+cualquier dispositivo, incluso instalada como app en el celular (Chrome → ⋮ → **Instalar app**).
+
+1. En el repositorio: **Settings › Pages › Source: GitHub Actions** (una sola vez).
+2. Cada push a `main` compila y publica la web con `.github/workflows/pages.yml`
+   (queda en `https://<usuario>.github.io/<repositorio>/`).
+
+Para compilarla a mano: `npm run build:pages` y subir la carpeta `dist/`.
+
+Diferencias con la versión local: los datos macro (M2, tipos de cambio) no están, porque los
+descarga el servidor local; los gráficos de Binance, Coinbase y Hyperliquid funcionan igual, porque
+el navegador los pide directo a cada exchange. Lo que se guarda queda en el navegador de cada
+dispositivo (usa **Copia de seguridad** para pasarlo de uno a otro). El service worker solo guarda
+los archivos de la app para que abra sin conexión; nunca guarda datos de mercado.
+
+
 
 - **Gráfico**: velas, Heikin Ashi, barras, línea, área, línea base y más; escala lineal, logarítmica
   y porcentual; zoom, desplazamiento por el historial, cruz, autoescala, OHLC, volumen, cuenta

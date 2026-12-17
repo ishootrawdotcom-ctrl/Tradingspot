@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "vite --port 5173 --strictPort",
     "build": "vite build",
+    "build:pages": "node -e \"process.env.OC_BASE??='/outliners-charts/';process.env.OC_STATIC='1';require('child_process').execSync('npx vite build',{stdio:'inherit',env:process.env})\"",
     "preview": "vite preview --port 5173 --strictPort",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
     "test:e2e": "playwright test"

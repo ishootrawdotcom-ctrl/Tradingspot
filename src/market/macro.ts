@@ -70,6 +70,7 @@ function loadSeries(kind: Kind, code: string): Promise<Point[]> {
     if (hit && Date.now() < hit.until) return hit.promise;
     const entry = { until: Date.now() + CLIENT_TTL, promise: Promise.resolve<Point[]>([]) };
     entry.promise = (async () => {
+        if (__STATIC_BUILD__) throw new Error('los datos macro solo están en la versión local (INICIAR.bat)');
         const res = await fetch(`/api/macro/${kind}/${code}`);
         const body = (await res.json().catch(() => ({}))) as { points?: Point[]; stale?: boolean; source?: string; error?: string };
         if (!res.ok || !Array.isArray(body.points)) throw new Error(body.error ?? `el servidor local respondió ${res.status}`);
