@@ -17,6 +17,7 @@ import { registerBackup } from './app/backup';
 import { registerAppIcons } from './app/icons';
 import { registerStatus } from './app/status';
 import { WORKSPACE_KEY } from './app/storage';
+import { registerMobileMenu } from './app/mobile-menu';
 import { THEME_IDS, registerThemeActions, registerThemes, themeMode } from './app/theme';
 import { registerWatermarkLogo } from './app/watermark';
 import { registerAlerts } from './alerts/alerts';
@@ -48,6 +49,7 @@ registerStrategyTester();
 registerStatus();
 registerBackup();
 registerHistoryAutoload();
+registerMobileMenu();
 registerWatermarkLogo();
 
 const mode = themeMode();

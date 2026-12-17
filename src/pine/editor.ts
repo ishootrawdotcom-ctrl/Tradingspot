@@ -25,6 +25,10 @@ import {
     type ScriptLanguage,
 } from './scripts';
 
+/** A phone or small tablet: coarse pointer and a short screen side under 768 px. */
+const isSmallTouchScreen = (): boolean =>
+    window.matchMedia('(pointer: coarse)').matches && Math.min(window.screen.width, window.screen.height) < 768;
+
 interface EditorDoc {
     libId?: string;
     name: string;
@@ -86,32 +90,38 @@ class PineEditor {
             'div.oc-ed-bar',
             {},
             h('div.oc-ed-group', {}, icon('oc-code'), this.nameEl, this.dirtyEl, this.modeSel, this.linkEl),
+            // The three button groups: inline on desktop (display: contents), one row that
+            // scrolls sideways on a phone.
             h(
-                'div.oc-ed-group',
+                'div.oc-ed-actions',
                 {},
-                btn('Nuevo script', { text: 'Nuevo', onClick: () => void this.newDoc(), testid: 'ed-new' }),
-                btn('Abrir de «Mis indicadores»', { text: 'Abrir', onClick: () => void this.openFromLibrary(), testid: 'ed-open' }),
-                btn('Guardar en «Mis indicadores» (Ctrl+S)', { text: 'Guardar', onClick: () => void this.saveToLibrary(), testid: 'ed-save' }),
-                btn('Duplicar como un script nuevo', { text: 'Duplicar', onClick: () => void this.duplicate() }),
-                btn('Renombrar', { text: 'Renombrar', onClick: () => void this.rename() }),
-                btn('Importar archivo .pine / .js', { text: 'Importar', onClick: () => void this.importFiles() }),
-                btn('Exportar a archivo', { text: 'Exportar', onClick: () => this.exportFile() }),
-            ),
-            h(
-                'div.oc-ed-group',
-                {},
-                btn('Ejecutar: agrega o actualiza el indicador vinculado (Ctrl+Enter)', { icon: 'oc-play', text: 'Ejecutar', cls: 'oc-btn-primary', onClick: () => void this.run(), testid: 'ed-run' }),
-                btn('Agregar una instancia nueva al gráfico', { icon: 'oc-plus', text: 'Agregar al gráfico', onClick: () => void this.addNew(), testid: 'ed-add' }),
-                btn('Actualizar el indicador vinculado con este código', { text: 'Actualizar indicador', onClick: () => void this.updateLinked(), testid: 'ed-update' }),
-                btn('Eliminar del gráfico el indicador vinculado', { icon: 'oc-trash', text: 'Eliminar del gráfico', onClick: () => this.removeLinked(), testid: 'ed-remove' }),
-                btn('Detener la ejecución de scripts de este modo', { icon: 'oc-stop', text: 'Detener', onClick: () => this.stop(), testid: 'ed-stop' }),
-            ),
-            h(
-                'div.oc-ed-group',
-                {},
-                btn('Copia un prompt para convertir este código a PineTS con una IA', { icon: 'oc-ai', text: 'Adaptar con IA', cls: 'oc-btn-ai', onClick: () => void this.adaptWithAi(), testid: 'ed-ai' }),
-                btn('Abrir ChatGPT en una pestaña nueva', { text: 'ChatGPT', onClick: () => window.open(AI_LINKS.chatgpt, '_blank', 'noopener,noreferrer') }),
-                btn('Abrir Claude en una pestaña nueva', { text: 'Claude', onClick: () => window.open(AI_LINKS.claude, '_blank', 'noopener,noreferrer') }),
+                h(
+                    'div.oc-ed-group',
+                    {},
+                    btn('Nuevo script', { text: 'Nuevo', onClick: () => void this.newDoc(), testid: 'ed-new' }),
+                    btn('Abrir de «Mis indicadores»', { text: 'Abrir', onClick: () => void this.openFromLibrary(), testid: 'ed-open' }),
+                    btn('Guardar en «Mis indicadores» (Ctrl+S)', { text: 'Guardar', onClick: () => void this.saveToLibrary(), testid: 'ed-save' }),
+                    btn('Duplicar como un script nuevo', { text: 'Duplicar', onClick: () => void this.duplicate() }),
+                    btn('Renombrar', { text: 'Renombrar', onClick: () => void this.rename() }),
+                    btn('Importar archivo .pine / .js', { text: 'Importar', onClick: () => void this.importFiles() }),
+                    btn('Exportar a archivo', { text: 'Exportar', onClick: () => this.exportFile() }),
+                ),
+                h(
+                    'div.oc-ed-group',
+                    {},
+                    btn('Ejecutar: agrega o actualiza el indicador vinculado (Ctrl+Enter)', { icon: 'oc-play', text: 'Ejecutar', cls: 'oc-btn-primary', onClick: () => void this.run(), testid: 'ed-run' }),
+                    btn('Agregar una instancia nueva al gráfico', { icon: 'oc-plus', text: 'Agregar al gráfico', onClick: () => void this.addNew(), testid: 'ed-add' }),
+                    btn('Actualizar el indicador vinculado con este código', { text: 'Actualizar indicador', onClick: () => void this.updateLinked(), testid: 'ed-update' }),
+                    btn('Eliminar del gráfico el indicador vinculado', { icon: 'oc-trash', text: 'Eliminar del gráfico', onClick: () => this.removeLinked(), testid: 'ed-remove' }),
+                    btn('Detener la ejecución de scripts de este modo', { icon: 'oc-stop', text: 'Detener', onClick: () => this.stop(), testid: 'ed-stop' }),
+                ),
+                h(
+                    'div.oc-ed-group',
+                    {},
+                    btn('Copia un prompt para convertir este código a PineTS con una IA', { icon: 'oc-ai', text: 'Adaptar con IA', cls: 'oc-btn-ai', onClick: () => void this.adaptWithAi(), testid: 'ed-ai' }),
+                    btn('Abrir ChatGPT en una pestaña nueva', { text: 'ChatGPT', onClick: () => window.open(AI_LINKS.chatgpt, '_blank', 'noopener,noreferrer') }),
+                    btn('Abrir Claude en una pestaña nueva', { text: 'Claude', onClick: () => window.open(AI_LINKS.claude, '_blank', 'noopener,noreferrer') }),
+                ),
             ),
             h(
                 'div.oc-ed-group.oc-ed-right',
@@ -210,7 +220,13 @@ class PineEditor {
 
     // ── Monaco ──────────────────────────────────────────────────────────────────────
     private async ensureEditor(): Promise<void> {
-        if (this.editor || this.monaco) return;
+        if (this.editor || this.monaco || this.fallback.isConnected) return;
+        // Monaco is not built for phones (typing and pasting through Android keyboards
+        // misbehave): on a small touch screen the plain text editor is used instead.
+        if (isSmallTouchScreen()) {
+            this.useFallback();
+            return;
+        }
         this.codeEl.append(h('div.oc-ed-loading', { text: 'Cargando editor…' }));
         try {
             const monaco = await loadMonaco();
@@ -244,15 +260,20 @@ class PineEditor {
         } catch (err) {
             // Monaco failed to load: keep a plain textarea so the editor still works.
             console.error('[editor] Monaco no cargó', err);
-            this.codeEl.replaceChildren(this.fallback);
-            this.fallback.value = this.doc.source;
-            this.fallback.addEventListener('input', () => {
-                this.doc.source = this.fallback.value;
-                this.paintHeader();
-                this.persistDoc();
-            });
+            this.useFallback();
             this.log('warn', 'No se pudo cargar Monaco; se usa un editor de texto simple.');
         }
+    }
+
+    /** The plain textarea editor (phones, or when Monaco cannot load). */
+    private useFallback(): void {
+        this.codeEl.replaceChildren(this.fallback);
+        this.fallback.value = this.doc.source;
+        this.fallback.addEventListener('input', () => {
+            this.doc.source = this.fallback.value;
+            this.paintHeader();
+            this.persistDoc();
+        });
     }
 
     private monacoLanguage(): string {

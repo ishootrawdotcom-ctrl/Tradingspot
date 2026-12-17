@@ -442,6 +442,9 @@ textarea.oc-input {
     gap: 4px;
     align-items: center;
 }
+.oc-ed-actions {
+    display: contents;
+}
 .oc-ed-right {
     margin-left: auto;
 }
@@ -1031,4 +1034,109 @@ html[data-oc-theme='light'] .vela-widget-topbar [data-action-id='oc.brand'] {
 /* The watermark toggle hides the mark: the logo goes with it (the replay line may stay). */
 .vela-watermark > .oc-wm-logo:has(+ span[hidden]) {
     display: none;
+}
+
+/* ══ Phone layout ══════════════════════════════════════════════════════════════════════
+   Vela switches the workspace to its mobile chrome (data-layout='mobile': a bottom bar and
+   sheets) on narrow or touch screens. These rules fit the app's own panels to it. */
+
+/* Indicator picker: full screen, categories as a row of chips, the list at full width. */
+.vela-workspace[data-layout='mobile'] .vela-dialog.oc-picker-dialog {
+    width: 100vw;
+    max-width: 100vw;
+}
+.vela-workspace[data-layout='mobile'] .oc-picker {
+    height: calc(100dvh - 120px);
+}
+.vela-workspace[data-layout='mobile'] .oc-picker-search {
+    height: 44px;
+    font-size: 16px;
+}
+.vela-workspace[data-layout='mobile'] .oc-picker-main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+}
+.vela-workspace[data-layout='mobile'] .oc-picker-cats {
+    flex-direction: row;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-right: 0;
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--vela-border-faint, #1a2030);
+    scrollbar-width: none;
+}
+.vela-workspace[data-layout='mobile'] .oc-picker-cat {
+    flex: none;
+    padding: 8px 12px;
+    border: 1px solid var(--vela-border, #262c40);
+    border-radius: 999px;
+    font-size: 13.5px;
+    white-space: nowrap;
+}
+.vela-workspace[data-layout='mobile'] .oc-picker-cat .oc-badge {
+    margin-left: 4px;
+}
+.vela-workspace[data-layout='mobile'] .oc-picker-row {
+    min-height: 46px;
+    padding: 6px 4px;
+    font-size: 15px;
+}
+.vela-workspace[data-layout='mobile'] .oc-picker-row .oc-muted {
+    font-size: 12px;
+    flex: none;
+}
+
+/* Pine editor: a tall sheet over the chart, one scrolling row of buttons, the console below
+   the code instead of beside it. */
+.vela-workspace[data-layout='mobile'] .oc-editor {
+    height: 68dvh !important;
+    font-size: 14px;
+}
+.vela-workspace[data-layout='mobile'] .oc-ed-resize {
+    display: none;
+}
+.vela-workspace[data-layout='mobile'] .oc-ed-bar {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+}
+.vela-workspace[data-layout='mobile'] .oc-ed-bar > .oc-ed-group:first-child {
+    flex: 1;
+    min-width: 0;
+}
+.vela-workspace[data-layout='mobile'] .oc-ed-right {
+    order: 1;
+}
+.vela-workspace[data-layout='mobile'] .oc-ed-actions {
+    order: 2;
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+}
+.vela-workspace[data-layout='mobile'] .oc-ed-actions .oc-ed-group {
+    flex: none;
+}
+.vela-workspace[data-layout='mobile'] .oc-ed-bar .oc-btn {
+    min-height: 38px;
+}
+.vela-workspace[data-layout='mobile'] .oc-ed-name,
+.vela-workspace[data-layout='mobile'] .oc-ed-link {
+    max-width: 150px;
+}
+.vela-workspace[data-layout='mobile'] .oc-ed-main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(70px, 26%);
+}
+.vela-workspace[data-layout='mobile'] .oc-ed-console {
+    border-left: 0;
+    border-top: 1px solid var(--vela-border-faint, #1a2030);
+}
+.vela-workspace[data-layout='mobile'] .oc-ed-fallback {
+    font-size: 14px;
+    white-space: pre;
+    overflow: auto;
+    -webkit-text-size-adjust: 100%;
 }
