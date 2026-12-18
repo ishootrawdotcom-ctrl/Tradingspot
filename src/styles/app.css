@@ -1032,3 +1032,129 @@ html[data-oc-theme='light'] .vela-widget-topbar [data-action-id='oc.brand'] {
 .vela-watermark > .oc-wm-logo:has(+ span[hidden]) {
     display: none;
 }
+
+/* ── Asset tabs (src/app/tabs.ts): a row over the chart, like TradingView's ─────────── */
+body.oc-has-tabs #app {
+    top: 32px;
+}
+.oc-tabs {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 32px;
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    padding: 0 6px;
+    box-sizing: border-box;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    background: var(--vela-bg, #041111);
+    border-bottom: 1px solid var(--vela-border-faint, #12302c);
+    font: 600 12px/1 'Montserrat Variable', Montserrat, 'Segoe UI', system-ui, sans-serif;
+    user-select: none;
+}
+.oc-tabs::-webkit-scrollbar {
+    display: none;
+}
+.oc-tab {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 180px;
+    margin-top: 4px;
+    padding: 0 6px 0 12px;
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    color: var(--vela-fg-muted, #8aa3a0);
+    cursor: pointer;
+    outline: none;
+}
+.oc-tab:hover {
+    background: var(--vela-hover, #0d2422);
+    color: var(--vela-fg, #e6f0ee);
+}
+.oc-tab[aria-selected='true'] {
+    background: var(--vela-surface, #041111);
+    border-color: var(--vela-border, #1d3d39);
+    color: var(--vela-fg-bright, #ffffff);
+    box-shadow: inset 0 2px 0 var(--vela-accent, #25a091);
+}
+.oc-tab:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--vela-accent, #25a091);
+}
+.oc-tab-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+}
+.oc-tab-close,
+.oc-tab-add {
+    display: inline-grid;
+    place-items: center;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: 400 15px/1 system-ui, sans-serif;
+    cursor: pointer;
+}
+.oc-tab-close {
+    width: 18px;
+    height: 18px;
+    opacity: 0.55;
+}
+.oc-tab-close:hover {
+    opacity: 1;
+    background: var(--vela-hover, #0d2422);
+}
+.oc-tab-add {
+    flex: none;
+    align-self: center;
+    width: 24px;
+    height: 24px;
+    margin-left: 2px;
+    color: var(--vela-fg-muted, #8aa3a0);
+    font-size: 18px;
+}
+.oc-tab-add:hover {
+    background: var(--vela-hover, #0d2422);
+    color: var(--vela-fg, #e6f0ee);
+}
+
+/* ── Current price under the symbol in each chart's legend (src/app/legend-price.ts) ── */
+.vela-statusline:has(> .oc-sl-price:not([hidden])) {
+    flex-wrap: wrap;
+}
+/* Vela moves the top pane's legend 26 px (40 px stacked) below the status line; the price
+ * row adds one more line. */
+.vela-has-statusline.oc-has-price [data-vela-pane-at-top] {
+    transform: translateY(54px);
+}
+.vela-has-statusline.vela-sl-stacked-host.oc-has-price [data-vela-pane-at-top] {
+    transform: translateY(68px);
+}
+.oc-sl-price {
+    display: block;
+    flex-basis: 100%;
+    order: 1;
+    margin: 1px 0 3px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    pointer-events: none;
+}
+.oc-sl-price[data-dir='up'] {
+    color: var(--vela-up, #25a091);
+}
+.oc-sl-price[data-dir='down'] {
+    color: var(--vela-down, #ef5350);
+}

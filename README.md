@@ -37,7 +37,11 @@ npm run dev
 - **Gráfico**: velas, Heikin Ashi, barras, línea, área, línea base y más; escala lineal, logarítmica
   y porcentual; zoom, desplazamiento por el historial, cruz, autoescala, OHLC, volumen, cuenta
   regresiva de la vela, comparar símbolos, captura de pantalla, pantalla completa y multi-gráfico
-  con sincronización.
+  con sincronización. El precio actual se ve grande debajo del nombre del activo.
+- **Pestañas de activos** (como las de TradingView): cada pestaña es un gráfico completo con su
+  activo, temporalidad, diseño, indicadores y dibujos, y vuelve tal como quedó al elegirla. El botón
+  «+» abre una pestaña nueva y la búsqueda de símbolos; la «×» la cierra (pide confirmación si
+  tiene dibujos). Hasta 12 pestañas.
 - **Temporalidades**: 1m, 3m, 5m, 15m, 30m, 1h, 2h, 4h, 6h, 8h, 12h, 1D, 3D, 1S, 1M (la de 3 días
   se arma con velas diarias y coincide con las velas de 3 días de Binance).
 - **Datos en vivo sin claves**: Binance (spot y perpetuos), Coinbase y Hyperliquid (incluye los
@@ -52,7 +56,8 @@ npm run dev
   descarga el servidor local y quedan guardados; detalle y aproximaciones en
   [docs/DATOS-MACRO.md](docs/DATOS-MACRO.md).
 - **Herramientas de dibujo** de Vela: líneas, Fibonacci, patrones, mediciones, formas, texto,
-  íconos, posiciones largas/cortas; imán, bloqueo, duplicar, deshacer/rehacer, ocultar, borrar todo.
+  íconos, posiciones largas/cortas; imán, bloqueo, duplicar, deshacer/rehacer, ocultar, borrar todo
+  (el ícono de papelera de la barra de dibujos, «Borrar todos los dibujos»; se deshace con Ctrl+Z).
 - **Indicadores**: los 108 nativos de Vela con buscador por nombre, siglas (RSI, MACD, VWAP…) y
   categorías, favoritos, parámetros, colores, ocultar/eliminar y varias instancias.
 - **Editor Pine** (Monaco, en español) con resaltado, autocompletado, buscar/reemplazar, consola de
