@@ -58,6 +58,8 @@ npm run dev
 - **Herramientas de dibujo** de Vela: líneas, Fibonacci, patrones, mediciones, formas, texto,
   íconos, posiciones largas/cortas; imán, bloqueo, duplicar, deshacer/rehacer, ocultar, borrar todo
   (el ícono de papelera de la barra de dibujos, «Borrar todos los dibujos»; se deshace con Ctrl+Z).
+  Las herramientas marcadas con la estrella ★ en los menús de la barra quedan juntas en una barra
+  flotante de favoritas sobre el gráfico, que se mueve arrastrándola desde el asa.
 - **Indicadores**: los 108 nativos de Vela con buscador por nombre, siglas (RSI, MACD, VWAP…) y
   categorías, favoritos, parámetros, colores, ocultar/eliminar y varias instancias.
 - **Editor Pine** (Monaco, en español) con resaltado, autocompletado, buscar/reemplazar, consola de

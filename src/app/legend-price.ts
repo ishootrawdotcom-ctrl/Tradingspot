@@ -45,7 +45,8 @@ function bind(chart: Vela): void {
         // The chart's precision comes from the legend: until it has been read, wait for it.
         const decimals = quotes.get(chart)?.decimals;
         if (decimals === undefined) return;
-        quotes.set(chart, { text: format(b.close, decimals), up: b.close >= b.open, decimals, tickAt: Date.now() });
+        // The color follows the legend's change (read while the pointer is off the chart).
+        quotes.set(chart, { text: format(b.close, decimals), up: quotes.get(chart)?.up ?? b.close >= b.open, decimals, tickAt: Date.now() });
     });
     const reset = (): void => void quotes.set(chart, null);
     chart.on('market:changed', reset);
@@ -66,13 +67,19 @@ function update(host: HTMLElement, chart: Vela): void {
     }
     if (!host.matches(':hover')) {
         // Off the chart, the legend shows the latest bar.
+        // All four values, or only the close on a narrow chart (the status line's compact form).
         const values = [...line.querySelectorAll('.vela-sl-ohlc b')].map((b) => b.textContent ?? '');
-        if (values.length === 4 && values[3]) {
-            const close = values[3];
+        const close = values[values.length - 1];
+        if (close) {
             const decimals = close.includes(',') ? close.length - close.indexOf(',') - 1 : 0;
+            const change = line.querySelector('.vela-sl-change')?.textContent?.trim();
+            const up = change ? !change.startsWith('-') : values.length === 4 ? parse(close) >= parse(values[0]!) : true;
             const q = quotes.get(chart);
-            if (q && Date.now() - q.tickAt < TICK_FRESH_MS) q.decimals = decimals;
-            else quotes.set(chart, { text: close, up: parse(close) >= parse(values[0]!), decimals, tickAt: 0 });
+            if (q && Date.now() - q.tickAt < TICK_FRESH_MS) {
+                q.decimals = decimals;
+                q.up = up;
+            }
+            else quotes.set(chart, { text: close, up, decimals, tickAt: 0 });
         }
     }
     const q = quotes.get(chart);

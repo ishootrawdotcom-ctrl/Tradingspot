@@ -1158,3 +1158,61 @@ body.oc-has-tabs #app {
 .oc-sl-price[data-dir='down'] {
     color: var(--vela-down, #ef5350);
 }
+
+/* ── Favorite drawing tools bar (src/app/fav-tools.ts) ───────────────────────────────── */
+.oc-favbar {
+    position: absolute;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 6px 4px 2px;
+    border: 1px solid var(--vela-border, #123430);
+    border-radius: 8px;
+    background: var(--vela-surface-elev, #0d1916);
+    box-shadow: var(--vela-shadow, 0 6px 20px rgba(0, 0, 0, 0.35));
+    color: var(--vela-fg, #e6f0ee);
+    user-select: none;
+}
+.oc-favbar[hidden] {
+    display: none;
+}
+.oc-favbar-grip {
+    display: inline-grid;
+    place-items: center;
+    width: 16px;
+    height: 30px;
+    color: var(--vela-fg-faint, #5b706d);
+    cursor: grab;
+    touch-action: none;
+}
+.oc-favbar.dragging .oc-favbar-grip {
+    cursor: grabbing;
+}
+.oc-favbar-tools {
+    display: flex;
+    gap: 2px;
+}
+.oc-favbar-tool {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+.oc-favbar-tool svg {
+    width: 24px;
+    height: 24px;
+}
+.oc-favbar-tool:hover {
+    background: var(--vela-hover, #0d2422);
+}
+.oc-favbar-tool[aria-pressed='true'] {
+    background: var(--vela-hover, #0d2422);
+    color: var(--vela-accent, #25a091);
+}

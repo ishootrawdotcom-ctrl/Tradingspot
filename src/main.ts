@@ -15,6 +15,7 @@ import { PineWorkerEngine } from '@luxalgo/vela-pinets';
 import { setWorkspace } from './app/app';
 import { registerBackup } from './app/backup';
 import { registerClearDrawings } from './app/clear-drawings';
+import { registerFavTools } from './app/fav-tools';
 import { registerAppIcons } from './app/icons';
 import { registerLegendPrice } from './app/legend-price';
 import { registerStatus } from './app/status';
@@ -55,6 +56,7 @@ registerWatermarkLogo();
 registerClearDrawings();
 registerLegendPrice();
 registerTabs();
+registerFavTools();
 
 const mode = themeMode();
 document.documentElement.dataset.ocTheme = mode;
