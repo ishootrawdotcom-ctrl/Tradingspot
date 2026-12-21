@@ -1,4 +1,4 @@
-// The Outliners logo in each chart's background watermark, above Vela's «SYMBOL · timeframe».
+// The Tradingspot logo in each chart's background watermark, above Vela's «SYMBOL · timeframe».
 // Vela builds the watermark (div.vela-watermark: the mark, then the replay line) inside every
 // chart it creates; this puts the logo first in it. The logo is an inline SVG filled with
 // `currentColor`, so it takes the watermark's own color and faintness: white on the dark

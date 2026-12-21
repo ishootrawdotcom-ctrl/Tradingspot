@@ -1,4 +1,4 @@
-// Original example scripts shipped with the app (written for Outliners Charts; not copied
+// Original example scripts shipped with the app (written for Tradingspot; not copied
 // from any third-party script). Signals are illustrative technical examples only.
 import type { ScriptLanguage } from './scripts';
 
@@ -14,13 +14,13 @@ export interface ExampleScript {
 export const EXAMPLES: ExampleScript[] = [
     {
         key: 'demo',
-        name: 'Outliners Demo · Tendencia y señales',
+        name: 'Tradingspot Demo · Tendencia y señales',
         description: 'Cinta de EMAs coloreada por tendencia, bandas ATR, señales de compra/venta de ejemplo y panel resumen.',
         category: 'Señales',
         language: 'pine',
         source: `//@version=5
-indicator("Outliners Demo · Tendencia y señales", shorttitle="OC Demo", overlay=true)
-// Ejemplo original de Outliners Charts. Las señales son ejemplos técnicos, no recomendaciones.
+indicator("Tradingspot Demo · Tendencia y señales", shorttitle="TS Demo", overlay=true)
+// Ejemplo original de Tradingspot. Las señales son ejemplos técnicos, no recomendaciones.
 fastLen = input.int(21, "EMA rápida", minval=1, group="Medias")
 slowLen = input.int(55, "EMA lenta", minval=1, group="Medias")
 trendLen = input.int(200, "EMA de tendencia", minval=1, group="Medias")
@@ -58,7 +58,7 @@ alertcondition(sell, "Venta (ejemplo)", "Señal técnica de ejemplo: cruce bajis
 
 var table panel = table.new(position.top_right, 2, 3, bgcolor=color.new(#041111, 10), border_width=1, border_color=color.new(#25a091, 40))
 if barstate.islast
-    table.cell(panel, 0, 0, "Outliners Demo", text_color=#51dfc5)
+    table.cell(panel, 0, 0, "Tradingspot Demo", text_color=#51dfc5)
     table.cell(panel, 1, 0, "ejemplo técnico", text_color=color.gray)
     table.cell(panel, 0, 1, "Tendencia", text_color=color.white)
     table.cell(panel, 1, 1, bull ? "Alcista" : bear ? "Bajista" : "Neutral", text_color=bull ? #22c55e : bear ? #ef4444 : #a78bfa)
@@ -250,7 +250,7 @@ if goFlat
         description: 'El mismo tipo de indicador escrito con la sintaxis JavaScript de PineTS. Requiere permiso explícito.',
         category: 'Tendencia',
         language: 'pinets-js',
-        source: `// PineTS (JavaScript) · ejemplo original de Outliners Charts.
+        source: `// PineTS (JavaScript) · ejemplo original de Tradingspot.
 // Se ejecuta en el modo «PineTS (JavaScript)», dentro del entorno aislado.
 ($) => {
     const { close } = $.data;

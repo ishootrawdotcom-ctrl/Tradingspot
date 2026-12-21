@@ -86,7 +86,7 @@ body {
     }
 }
 
-/* ══ Outliners Charts components (inherit Vela theme tokens: --vela-*) ═══════════════ */
+/* ══ Tradingspot components (inherit Vela theme tokens: --vela-*) ═══════════════ */
 :root {
     /* Brandbook 2025: #25A091 green and the gradient's mint end. */
     --oc-accent: #25a091;
@@ -1016,7 +1016,7 @@ html[data-oc-theme='light'] .vela-widget-topbar [data-action-id='oc.brand'] {
     height: 24px !important;
 }
 
-/* ══ Chart watermark: the Outliners logo above Vela's «SYMBOL · timeframe» (src/app/watermark.ts) ══
+/* ══ Chart watermark: the Tradingspot logo above Vela's «SYMBOL · timeframe» (src/app/watermark.ts) ══
    The logo is filled with currentColor inside Vela's .vela-watermark, so it shares the mark's
    color (white on dark, black on light) and its faintness. Width only: the height follows the
    logo's own proportions, which the PNG export relies on to draw it undistorted. */
