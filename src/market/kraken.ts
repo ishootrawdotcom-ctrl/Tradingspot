@@ -99,7 +99,25 @@ export class KrakenProvider implements DataProvider {
     const spec = mapTimeframe(timeframe);
     const qp = new URLSearchParams({ pair: ticker.trim().toUpperCase(), interval: String(spec.interval) });
     if (range.from != null) qp.set('since', String(Math.floor(range.from / 1000)));
-    const res = await fetch('/api/kraken/ohlc?' + qp.toString());
+    let res = await fetch('/api/kraken/ohlc?' + qp.toString());
+    if (!res.ok) {
+      const kr = await fetch('https://api.kraken.com/0/public/OHLC?' + qp.toString());
+      if (!kr.ok) return [];
+      const kj = await kr.json() as { result?: Record<string, unknown> };
+      const entry = Object.entries(kj.result ?? {}).find(([k]) => k !== 'last');
+      const rows = (Array.isArray(entry?.[1]) ? entry[1] : []) as Array<[number, string, string, string, string, string, string, number]>;
+      let bars: OHLCV[] = [];
+      for (const row of rows) {
+        const time = Number(row[0]) * 1000, open = Number(row[1]), high = Number(row[2]), low = Number(row[3]), close = Number(row[4]), volume = Number(row[6]);
+        if (!Number.isFinite(time) || !Number.isFinite(close)) continue;
+        bars.push({ time, open, high, low, close, volume: Number.isFinite(volume) ? volume : 0 });
+      }
+      if (spec.aggMs) bars = aggregate(bars, spec.aggMs);
+      if (range.from != null) bars = bars.filter((b) => b.time >= range.from!);
+      if (range.to != null) bars = bars.filter((b) => b.time <= range.to!);
+      if (range.limit != null && bars.length > range.limit) bars = bars.slice(bars.length - range.limit);
+      return bars;
+    }
     if (!res.ok) return [];
     const data = await res.json() as { rows?: Array<[number, string, string, string, string, string, string, number]> };
     let bars: OHLCV[] = [];

@@ -1,4 +1,4 @@
-import { t } from '../app/i18n';
+import { t, tr } from '../app/i18n';
 // Indicator picker that replaces the shell's «Indicadores» button (topbar slot override):
 // categories, favorites, search by name or acronym, presets of the native moving-average
 // (WMA, HMA, VWMA, DEMA, TEMA, ALMA, KAMA…), «Mis indicadores» and what is on the chart.
@@ -42,11 +42,11 @@ const ALIASES: Array<{ key: string; type: string; title: string; category: strin
         key: `a:${ma}`,
         type: 'moving-average',
         title: `${ma} · Media móvil (${ma})`,
-        category: 'Medias móviles',
+        category: tr("Moving Averages", "Medias móviles"),
         words: `${ma} media móvil moving average`,
         inputs: { maType: ma },
     })),
-    { key: 'a:DMI', type: 'average-directional-index', title: 'DMI · Índice de movimiento direccional (+DI/−DI/ADX)', category: 'Tendencia', words: 'DMI directional movement +DI -DI ADX' },
+    { key: 'a:DMI', type: 'average-directional-index', title: 'DMI · Índice de movimiento direccional (+DI/−DI/ADX)', category: tr("Trend", "Tendencia"), words: 'DMI directional movement +DI -DI ADX' },
 ];
 
 const CATEGORIES = [t("Favorites", "Favoritos"), 'Todos', 'Medias móviles', 'Tendencia', 'Momentum', 'Volatilidad', 'Bandas y canales', 'Volumen', 'Otros', t("My Indicators", "Mis indicadores"), 'Ejemplos', 'En el gráfico'];
@@ -80,11 +80,11 @@ export async function openIndicatorPicker(ctx: WidgetContext): Promise<void> {
         return;
     }
     const all = await entries(ctx);
-    let category = 'Todos';
+    let category = tr("All", "Todos");
     let query = '';
     const favs = favorites();
 
-    const search = h('input.oc-input.oc-picker-search', { type: 'search', placeholder: 'Buscar indicador: RSI, MACD, Bollinger, WMA, VWAP…', 'aria-label': 'Buscar indicadores', 'data-testid': 'picker-search' });
+    const search = h('input.oc-input.oc-picker-search', { type: 'search', placeholder: tr("Search indicator...", "Buscar indicador: RSI, MACD, Bollinger, WMA, VWAP…"), 'aria-label': tr("Search indicator...", "Buscar indicadores"), 'data-testid': 'picker-search' });
     const cats = h('div.oc-picker-cats', { role: 'tablist' });
     const list = h('div.oc-picker-list', { 'data-testid': 'picker-list' });
     const body = h('div.oc-picker', {}, search, h('div.oc-picker-main', {}, cats, list));
@@ -107,7 +107,7 @@ export async function openIndicatorPicker(ctx: WidgetContext): Promise<void> {
         switch (category) {
             case t("Favorites", "Favoritos"):
                 return favs.has(e.key);
-            case 'Todos':
+            case tr("All", "Todos"):
                 return e.kind === 'native';
             case t("My Indicators", "Mis indicadores"):
                 return e.kind === 'script' && !e.example;

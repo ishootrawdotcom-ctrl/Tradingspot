@@ -1,3 +1,4 @@
+import { tr } from '../app/i18n';
 // «Mis indicadores»: the personal script library, stored locally (localStorage `oc.library`).
 import { Emitter, load, save, uid } from '../app/storage';
 import { EXAMPLES } from './examples';
@@ -16,7 +17,7 @@ export interface LibraryScript {
     exampleKey?: string;
 }
 
-export const CATEGORIES = ['Tendencia', 'Momentum', 'Volatilidad', 'Volumen', 'Señales', 'Estrategias', 'Multi-timeframe', 'Otros'];
+export const CATEGORIES = [tr("Trend", "Tendencia"), tr("Momentum", "Momentum"), tr("Volatility", "Volatilidad"), tr("Volume", "Volumen"), 'Señales', 'Estrategias', 'Multi-timeframe', 'Otros'];
 
 const KEY = 'library';
 export const libraryChanged = new Emitter<void>();

@@ -1,4 +1,4 @@
-import { t } from './i18n';
+import { t, tr } from './i18n';
 // Connection status in the topbar: provider of the active chart and whether its data is live,
 // delayed (no update for a while) or offline. Also feeds the chart's live price to the quote
 // feed (alerts on the charted symbol) and turns data errors into readable messages.
@@ -41,7 +41,7 @@ export function registerStatus(): void {
     registerWidgetAction({
         id: 'oc.status',
         target: 'topbar',
-        label: 'Estado de conexión',
+        label: tr("Connection status", "Estado de conexión"),
         order: -100,
         run: (ctx) => {
             const m = ctx.chart.market;

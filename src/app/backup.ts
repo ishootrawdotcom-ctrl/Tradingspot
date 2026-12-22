@@ -126,13 +126,13 @@ export async function importBackup(ctx: WidgetContext): Promise<void> {
         ctx.toast(error, 'error');
         return;
     }
-    if (!(await confirmDialog(ctx.host, 'Importar copia de seguridad', 'Se reemplazará la configuración actual (gráficos, dibujos, indicadores, scripts, listas, alertas y preferencias) por la del archivo. La aplicación se recargará.', 'Importar y recargar', true))) return;
+    if (!(await confirmDialog(ctx.host, tr("Import backup (.json)", "Importar copia de seguridad"), 'Se reemplazará la configuración actual (gráficos, dibujos, indicadores, scripts, listas, alertas y preferencias) por la del archivo. La aplicación se recargará.', 'Importar y recargar', true))) return;
     scheduleBootAction({ kind: 'import', backup: parsed }, ctx);
 }
 
 function backupMenu(ctx: WidgetContext): void {
-    const exportBtn = h('button.oc-btn.oc-btn-primary', { type: 'button', text: 'Exportar copia de seguridad (.json)', 'data-testid': 'backup-export' });
-    const importBtn = h('button.oc-btn', { type: 'button', text: 'Importar copia de seguridad…', 'data-testid': 'backup-import' });
+    const exportBtn = h('button.oc-btn.oc-btn-primary', { type: 'button', text: tr("Export backup (.json)", "Exportar copia de seguridad (.json)"), 'data-testid': 'backup-export' });
+    const importBtn = h('button.oc-btn', { type: 'button', text: tr("Import backup (.json)", "Importar copia de seguridad…"), 'data-testid': 'backup-import' });
     const resetBtn = h('button.oc-btn.oc-btn-danger', { type: 'button', text: tr("Reset all", "Restablecer todo") });
     const body = h(
         'div.oc-form',

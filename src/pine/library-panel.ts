@@ -62,7 +62,7 @@ export function registerLibraryPanel(): void {
             let onlyFav = false;
             body.classList.add('oc-panel');
 
-            const search = h('input.oc-input', { type: 'search', placeholder: 'Buscar por nombre o descripción…', 'aria-label': 'Buscar scripts', 'data-testid': 'lib-search' });
+            const search = h('input.oc-input', { type: 'search', placeholder: tr("Search by name or ticker...", "Buscar por nombre o descripción…"), 'aria-label': 'Buscar scripts', 'data-testid': 'lib-search' });
             search.addEventListener('input', () => {
                 query = search.value.trim().toLowerCase();
                 paint();
@@ -73,7 +73,7 @@ export function registerLibraryPanel(): void {
                 category = catSel.value;
                 paint();
             });
-            const favBtn = btn('Solo favoritos', { icon: 'oc-star', onClick: () => {
+            const favBtn = btn(tr("Favorites only", "Solo favoritos"), { icon: 'oc-star', onClick: () => {
                 onlyFav = !onlyFav;
                 favBtn.classList.toggle('on', onlyFav);
                 paint();

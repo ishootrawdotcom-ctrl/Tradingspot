@@ -67,7 +67,7 @@ export function registerWatchlistPanel(): void {
             listSel.addEventListener('change', () => store.setActive(listSel.value));
             header.slot.append(listSel);
 
-            const addInput = h('input.oc-input', { type: 'search', placeholder: 'Agregar símbolo (BTC, ETH, GOLD…)', 'aria-label': 'Agregar símbolo', 'data-testid': 'watch-add' });
+            const addInput = h('input.oc-input', { type: 'search', placeholder: tr("Add symbol (BTC, ETH, GOLD...)", "Agregar símbolo (BTC, ETH, GOLD…)"), 'aria-label': tr("Add symbol (BTC, ETH, GOLD...)", "Agregar símbolo"), 'data-testid': 'watch-add' });
             const suggest = h('div.oc-suggest', { role: 'listbox' });
             const sortSel = h('select.oc-select', { 'aria-label': 'Ordenar' });
             for (const [v, t] of [['manual', tr("Manual order", "Orden manual")], ['name', tr("Name", "Nombre")], ['change', tr("% change", "% cambio")], ['price', tr("Price", "Precio")]] as const) sortSel.append(h('option', { value: v, text: t }));
@@ -81,15 +81,15 @@ export function registerWatchlistPanel(): void {
                     'div.oc-row',
                     {},
                     sortSel,
-                    btn('Nueva lista', { icon: 'oc-plus', onClick: async () => {
-                        const name = await promptDialog(ctx.host, 'Nueva lista', 'Nombre de la lista', 'Mi lista');
+                    btn(tr("New list", "Nueva lista"), { icon: 'oc-plus', onClick: async () => {
+                        const name = await promptDialog(ctx.host, tr("New list", "Nueva lista"), tr("List name", "Nombre de la lista"), tr("My list", "Mi lista"));
                         if (name) store.createList(name);
                     } }),
-                    btn('Renombrar lista', { icon: 'oc-edit', onClick: async () => {
+                    btn(tr("Rename list", "Renombrar lista"), { icon: 'oc-edit', onClick: async () => {
                         const name = await promptDialog(ctx.host, 'Renombrar lista', tr("Name", "Nombre"), store.activeList().name);
                         if (name) store.renameList(store.activeList().id, name);
                     } }),
-                    btn('Eliminar lista', { icon: 'oc-trash', onClick: async () => {
+                    btn(tr("Delete list", "Eliminar lista"), { icon: 'oc-trash', onClick: async () => {
                         if (store.lists().length <= 1) return ctx.toast('Debe quedar al menos una lista', 'info');
                         if (await confirmDialog(ctx.host, 'Eliminar lista', `¿Eliminar la lista «${store.activeList().name}»?`, tr("Delete", "Eliminar"), true)) store.deleteList(store.activeList().id);
                     } }),
@@ -174,7 +174,7 @@ export function registerWatchlistPanel(): void {
                 rowEls.clear();
                 rows.replaceChildren();
                 const current = normalizeSymbol(ctx.symbol);
-                if (!symbols.length) rows.append(h('div.oc-empty', { text: 'Lista vacía. Agrega símbolos con el buscador.' }));
+                if (!symbols.length) rows.append(h('div.oc-empty', { text: tr("Watchlist is empty.", "Lista vacía. Agrega símbolos con el buscador.") }));
                 for (const sym of symbols) {
                     const parts = symbolParts(sym);
                     const price = h('span.oc-price', { text: '—' });
@@ -191,7 +191,7 @@ export function registerWatchlistPanel(): void {
                         {},
                         mode === 'manual' ? btn('Subir', { text: '↑', onClick: (e) => (e.stopPropagation(), store.moveSymbol(sym, -1)) }) : null,
                         mode === 'manual' ? btn('Bajar', { text: '↓', onClick: (e) => (e.stopPropagation(), store.moveSymbol(sym, 1)) }) : null,
-                        btn('Quitar de la lista', { icon: 'oc-trash', onClick: (e) => (e.stopPropagation(), store.removeSymbol(sym)) }),
+                        btn(tr("Remove from list", "Quitar de la lista"), { icon: 'oc-trash', onClick: (e) => (e.stopPropagation(), store.removeSymbol(sym)) }),
                     );
                     const row = h(
                         'div.oc-watch-row',
@@ -226,7 +226,7 @@ export function registerWatchlistPanel(): void {
                     ),
                 );
                 if (store.activeList().symbols.some((s) => s.startsWith('HYPERLIQUID:xyz:'))) {
-                    foot.append(h('div.oc-note', {}, icon('oc-alert'), h('span', { text: 'HIP-3: contratos perpetuos de Hyperliquid que siguen al activo; no son la cotización oficial del índice, acción o materia prima.' })));
+                    foot.append(h('div.oc-note', {}, icon('oc-alert'), h('span', { text: tr("HIP-3: Hyperliquid perpetual contracts tracking the asset; not the official index, stock, or commodity quote.", "HIP-3: contratos perpetuos de Hyperliquid que siguen al activo; no son la cotización oficial del índice, acción o materia prima.") })));
                 }
             };
 
