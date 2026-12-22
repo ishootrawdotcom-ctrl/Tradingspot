@@ -95,7 +95,7 @@ export function registerWatchlistPanel(): void {
                     } }),
                 ),
             );
-            const head = h('div.oc-watch-head', {}, h('span', { text: 'Símbolo' }), h('span', { text: 'Último' }), h('span', { text: '24 h' }));
+            const head = h('div.oc-watch-head', {}, h('span', { text: tr("Symbol", "Símbolo") }), h('span', { text: 'Último' }), h('span', { text: '24 h' }));
             const rows = h('div.oc-list.oc-watch-rows', { 'data-testid': 'watch-rows' });
             const foot = h('div.oc-watch-foot');
             body.append(tools, head, rows, foot);
@@ -152,7 +152,7 @@ export function registerWatchlistPanel(): void {
                 el.chg.className = 'oc-chg ' + (q.changePct === null ? '' : q.changePct >= 0 ? 'up' : 'down');
                 const stale = Date.now() - q.time > STALE_MS;
                 el.dot.className = 'oc-dot ' + (stale ? 'stale' : 'live');
-                el.dot.title = stale ? 'Dato retrasado (sin actualización reciente)' : 'En vivo';
+                el.dot.title = stale ? 'Dato retrasado (sin actualización reciente)' : tr("Live", "En vivo");
             };
 
             const paint = (): void => {

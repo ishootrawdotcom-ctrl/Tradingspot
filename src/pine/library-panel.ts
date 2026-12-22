@@ -1,4 +1,4 @@
-import { t } from '../app/i18n';
+import { t, tr } from '../app/i18n';
 // Side panel «Mis indicadores»: search, categories, favorites, and per-script actions.
 import { registerSidePanel, type WidgetContext } from '@luxalgo/vela/plugin';
 import { Dialog } from '@luxalgo/vela/ui';
@@ -34,7 +34,7 @@ function editDetails(ctx: WidgetContext, s: lib.LibraryScript): void {
     desc.value = s.description;
     const cat = h('select.oc-select');
     for (const c of lib.CATEGORIES) cat.append(h('option', { value: c, text: c, selected: c === s.category }));
-    const body = h('div.oc-form', {}, h('label.oc-field', {}, h('span', { text: 'Nombre' }), name), h('label.oc-field', {}, h('span', { text: 'Descripción' }), desc), h('label.oc-field', {}, h('span', { text: 'Categoría' }), cat));
+    const body = h('div.oc-form', {}, h('label.oc-field', {}, h('span', { text: 'Nombre' }), name), h('label.oc-field', {}, h('span', { text: 'Descripción' }), desc), h('label.oc-field', {}, h('span', { text: tr("Category", "Categoría") }), cat));
     const ok = h('button.oc-btn.oc-btn-primary', { type: 'button', text: t("Save", "Guardar") });
     const cancel = h('button.oc-btn', { type: 'button', text: t("Cancel", "Cancelar") });
     const dlg: Dialog = new Dialog({ title: 'Datos del script', content: body, footer: h('div.oc-dialog-actions', {}, cancel, ok), host: ctx.host, onOpenChange: (o) => !o && setTimeout(() => dlg.destroy(), 300) });
@@ -67,7 +67,7 @@ export function registerLibraryPanel(): void {
                 query = search.value.trim().toLowerCase();
                 paint();
             });
-            const catSel = h('select.oc-select', { 'aria-label': 'Categoría' }, h('option', { value: '', text: 'Todas las categorías' }));
+            const catSel = h('select.oc-select', { 'aria-label': tr("Category", "Categoría") }, h('option', { value: '', text: 'Todas las categorías' }));
             for (const c of lib.CATEGORIES) catSel.append(h('option', { value: c, text: c }));
             catSel.addEventListener('change', () => {
                 category = catSel.value;
@@ -150,7 +150,7 @@ export function registerLibraryPanel(): void {
                             {},
                             btn(t("Add to chart", "Agregar al gráfico"), { icon: 'oc-plus', text: 'Agregar', cls: 'oc-btn-primary', testid: 'lib-add', onClick: () => void addLibraryScript(ctx, s.id) }),
                             btn('Abrir en el editor', { icon: 'oc-code', text: 'Editar', testid: 'lib-edit', onClick: () => void editor()?.openLibraryScript(s.id) }),
-                            btn('Nombre, descripción y categoría', { text: 'Datos', onClick: () => editDetails(ctx, s) }),
+                            btn(tr("Name, description and category", "Nombre, descripción y categoría"), { text: 'Datos', onClick: () => editDetails(ctx, s) }),
                             btn(t("Duplicate", "Duplicar"), { text: t("Duplicate", "Duplicar"), onClick: () => lib.duplicateScript(s.id) }),
                             btn('Exportar a archivo', { text: t("Export", "Exportar"), onClick: () => downloadText(lib.safeFileName(s.name) + lib.fileExtension(s.language), s.source) }),
                             btn('Eliminar de la biblioteca', { icon: 'oc-trash', cls: 'oc-btn-danger-ghost', onClick: async () => {

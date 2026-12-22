@@ -72,7 +72,7 @@ class PineEditor {
         this.nameEl = h('span.oc-ed-name', { title: 'Nombre del script' });
         this.dirtyEl = h('span.oc-ed-dirty', { title: 'Cambios sin guardar en la biblioteca', text: '●' });
         this.linkEl = h('span.oc-ed-link');
-        this.modeSel = h('select.oc-select', { 'aria-label': 'Modo de ejecución', 'data-testid': 'editor-mode' });
+        this.modeSel = h('select.oc-select', { 'aria-label': tr("Execution mode", "Modo de ejecución"), 'data-testid': 'editor-mode' });
         for (const lang of ['pine', 'pinets-js'] as ScriptLanguage[]) this.modeSel.append(h('option', { value: lang, text: LANGUAGE_LABEL[lang] }));
         this.modeSel.addEventListener('change', () => this.setLanguage(this.modeSel.value as ScriptLanguage));
 
@@ -102,10 +102,10 @@ class PineEditor {
                 'div.oc-ed-group',
                 {},
                 btn('Ejecutar: agrega o actualiza el indicador vinculado (Ctrl+Enter)', { icon: 'oc-play', text: 'Ejecutar', cls: 'oc-btn-primary', onClick: () => void this.run(), testid: 'ed-run' }),
-                btn('Agregar una instancia nueva al gráfico', { icon: 'oc-plus', text: 'Agregar al gráfico', onClick: () => void this.addNew(), testid: 'ed-add' }),
-                btn('Actualizar el indicador vinculado con este código', { text: 'Actualizar indicador', onClick: () => void this.updateLinked(), testid: 'ed-update' }),
-                btn('Eliminar del gráfico el indicador vinculado', { icon: 'oc-trash', text: 'Eliminar del gráfico', onClick: () => this.removeLinked(), testid: 'ed-remove' }),
-                btn('Detener la ejecución de scripts de este modo', { icon: 'oc-stop', text: 'Detener', onClick: () => this.stop(), testid: 'ed-stop' }),
+                btn(tr("Add a new instance to the chart", "Agregar una instancia nueva al gráfico"), { icon: 'oc-plus', text: 'Agregar al gráfico', onClick: () => void this.addNew(), testid: 'ed-add' }),
+                btn(tr("Update linked indicator with this code", "Actualizar el indicador vinculado con este código"), { text: 'Actualizar indicador', onClick: () => void this.updateLinked(), testid: 'ed-update' }),
+                btn(tr("Remove linked indicator from chart", "Eliminar del gráfico el indicador vinculado"), { icon: 'oc-trash', text: 'Eliminar del gráfico', onClick: () => this.removeLinked(), testid: 'ed-remove' }),
+                btn(tr("Stop script execution", "Detener la ejecución de scripts de este modo"), { icon: 'oc-stop', text: 'Detener', onClick: () => this.stop(), testid: 'ed-stop' }),
             ),
             h(
                 'div.oc-ed-group',

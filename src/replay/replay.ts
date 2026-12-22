@@ -1,3 +1,4 @@
+import { tr } from '../app/i18n';
 // Bar Replay controls over Vela's replay engine (workspace.replay): pick the start bar with a
 // click or a date, then play / pause / step / change speed / exit. Vela reveals bars one at a
 // time to the chart and to the scripts: no future bar is visible while replaying.
@@ -26,18 +27,18 @@ class ReplayStrip {
     constructor(private readonly ctx: WidgetContext) {
         this.status = h('span.oc-replay-status', { text: 'Elige el punto de inicio.', 'data-testid': 'replay-status' });
         this.dateInput = h('input.oc-input', { type: 'datetime-local', 'aria-label': 'Fecha de inicio' });
-        this.speedSel = h('select.oc-select', { 'aria-label': 'Velocidad' });
+        this.speedSel = h('select.oc-select', { 'aria-label': tr("Speed", "Velocidad") });
         for (const [label, ms] of SPEEDS) this.speedSel.append(h('option', { value: String(ms), text: label, selected: ms === 1000 }));
         this.speedSel.addEventListener('change', () => {
             const r = this.replay();
             if (r?.state.playing) r.play(Number(this.speedSel.value));
         });
-        this.playBtn = btn('Reproducir / pausar', { icon: 'oc-play', text: 'Reproducir', testid: 'replay-play', onClick: () => this.togglePlay() });
+        this.playBtn = btn('Reproducir / pausar', { icon: 'oc-play', text: tr("Play", "Reproducir"), testid: 'replay-play', onClick: () => this.togglePlay() });
         this.root = h(
             'div.oc-replay',
             { 'data-testid': 'replay-strip' },
             h('b.oc-replay-title', { text: 'Bar Replay' }),
-            btn('Haz clic en el gráfico para elegir la vela de inicio', { text: 'Elegir vela', cls: 'oc-btn-primary', testid: 'replay-pick', onClick: () => this.pickBar() }),
+            btn(tr("Click on the chart to pick the start bar", "Haz clic en el gráfico para elegir la vela de inicio"), { text: 'Elegir vela', cls: 'oc-btn-primary', testid: 'replay-pick', onClick: () => this.pickBar() }),
             this.dateInput,
             btn('Iniciar desde la fecha', { text: 'Ir a fecha', onClick: () => void this.startFromDate() }),
             this.playBtn,
@@ -85,13 +86,13 @@ class ReplayStrip {
         const r = this.replay();
         const st = r?.state;
         const playing = !!st?.playing;
-        this.playBtn.querySelector('span:last-child')!.textContent = playing ? 'Pausar' : 'Reproducir';
+        this.playBtn.querySelector('span:last-child')!.textContent = playing ? tr("Pause", "Pausar") : tr("Play", "Reproducir");
         if (message) {
             this.status.textContent = message;
             return;
         }
         if (!st?.active) {
-            this.status.textContent = 'Elige la vela de inicio (clic en el gráfico) o una fecha.';
+            this.status.textContent = tr("Pick the start bar (click on chart) or choose a date", "Elige la vela de inicio (clic en el gráfico) o una fecha.");
             return;
         }
         const when = st.cursorTime ? new Date(st.cursorTime).toLocaleString('es', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
@@ -118,7 +119,7 @@ class ReplayStrip {
     private async startFromDate(): Promise<void> {
         const t = Date.parse(this.dateInput.value);
         if (!Number.isFinite(t)) {
-            this.status.textContent = 'Fecha inválida.';
+            this.status.textContent = tr("Invalid date.", "Fecha inválida.");
             return;
         }
         await this.start(t);

@@ -1,4 +1,4 @@
-import { t } from '../app/i18n';
+import { t, tr } from '../app/i18n';
 // Price alerts (crossing / above / below a level) evaluated locally on the live quotes, with
 // desktop notifications, a sound and an in-app log; indicator alerts (alertcondition/alert)
 // raised by the chart's scripts are forwarded to the same notifications. Alerts only run while
@@ -11,7 +11,7 @@ import { formatPrice, symbolParts } from '../watchlist/panel';
 
 export type Condition = 'cross' | 'crossUp' | 'crossDown' | 'above' | 'below';
 const CONDITION_LABEL: Record<Condition, string> = {
-    cross: 'Cruza',
+    cross: tr("Crossing", "Cruza"),
     crossUp: 'Cruza hacia arriba',
     crossDown: 'Cruza hacia abajo',
     above: 'Mayor que',
@@ -153,7 +153,7 @@ export function registerAlerts(): void {
         id: 'oc.alert-here',
         target: 'context:body',
         icon: 'oc-alert',
-        label: 'Crear alerta de precio aquí',
+        label: tr("Create price alert here", "Crear alerta de precio aquí"),
         order: -50,
         when: (ctx) => ctx.pointer?.paneKind === 'price' && typeof ctx.pointer.price === 'number',
         run: (ctx) => {
@@ -180,13 +180,13 @@ export function registerAlerts(): void {
             body.classList.add('oc-panel');
             let offIndicatorAlerts: (() => void) | null = null;
 
-            const symInput = h('input.oc-input', { type: 'text', 'aria-label': 'Símbolo', 'data-testid': 'alert-symbol' });
-            const condSel = h('select.oc-select', { 'aria-label': 'Condición', 'data-testid': 'alert-condition' });
+            const symInput = h('input.oc-input', { type: 'text', 'aria-label': tr("Symbol", "Símbolo"), 'data-testid': 'alert-symbol' });
+            const condSel = h('select.oc-select', { 'aria-label': tr("Condition", "Condición"), 'data-testid': 'alert-condition' });
             for (const [k, v] of Object.entries(CONDITION_LABEL)) condSel.append(h('option', { value: k, text: v }));
             const levelInput = h('input.oc-input', { type: 'number', step: 'any', 'aria-label': 'Precio', 'data-testid': 'alert-level' });
-            const freqSel = h('select.oc-select', { 'aria-label': 'Frecuencia' }, h('option', { value: 'once', text: 'Solo una vez' }), h('option', { value: 'repeat', text: 'Cada vez' }));
+            const freqSel = h('select.oc-select', { 'aria-label': 'Frecuencia' }, h('option', { value: 'once', text: 'Solo una vez' }), h('option', { value: 'repeat', text: tr("Every time", "Cada vez") }));
             const noteInput = h('input.oc-input', { type: 'text', placeholder: 'Nota (opcional)', 'aria-label': 'Nota' });
-            const indToggle = h('input', { type: 'checkbox', 'aria-label': 'Notificar alertas de indicadores' });
+            const indToggle = h('input', { type: 'checkbox', 'aria-label': tr("Send browser notification", "Notificar alertas de indicadores") });
             indToggle.checked = load<boolean>('notifyIndicatorAlerts', true);
             indToggle.addEventListener('change', () => save('notifyIndicatorAlerts', indToggle.checked));
 
@@ -195,7 +195,7 @@ export function registerAlerts(): void {
                 const q = quotes.get(symInput.value);
                 if (q && !levelInput.value) levelInput.value = String(Number(q.price.toPrecision(8)));
             };
-            const create = btn('Crear alerta', { icon: 'oc-plus', text: 'Crear alerta', cls: 'oc-btn-primary', testid: 'alert-create', onClick: () => {
+            const create = btn(tr("Create alert", "Crear alerta"), { icon: 'oc-plus', text: tr("Create alert", "Crear alerta"), cls: 'oc-btn-primary', testid: 'alert-create', onClick: () => {
                 const level = Number(levelInput.value);
                 const sym = symInput.value.trim();
                 if (!/^[A-Za-z]+:.+/.test(sym)) return ctx.toast('Símbolo inválido (formato PROVEEDOR:TICKER)', 'error');
@@ -210,18 +210,18 @@ export function registerAlerts(): void {
             const form = h(
                 'div.oc-panel-tools',
                 {},
-                h('label.oc-field', {}, h('span', { text: 'Símbolo' }), symInput),
+                h('label.oc-field', {}, h('span', { text: tr("Symbol", "Símbolo") }), symInput),
                 h('div.oc-row', {}, condSel, levelInput),
                 h('div.oc-row', {}, freqSel, noteInput),
-                h('div.oc-row', {}, create, btn('Usar símbolo y precio del gráfico', { text: 'Del gráfico', onClick: () => {
+                h('div.oc-row', {}, create, btn(tr("Use chart symbol and price", "Usar símbolo y precio del gráfico"), { text: 'Del gráfico', onClick: () => {
                     levelInput.value = '';
                     fill();
                 } })),
             );
             const list = h('div.oc-list', { 'data-testid': 'alert-list' });
             const logEl = h('div.oc-alert-log');
-            const info = h('div.oc-note', {}, icon('oc-alert'), h('span', { text: 'Las alertas se evalúan en este navegador: solo funcionan mientras Tradingspot esté abierto. También puedes crear una alerta con clic derecho sobre el gráfico.' }));
-            const indRow = h('label.oc-check', {}, indToggle, h('span', { text: 'Notificar también las alertas de los indicadores (alertcondition / alert)' }));
+            const info = h('div.oc-note', {}, icon('oc-alert'), h('span', { text: tr("Alerts only trigger while Tradingspot is open in your browser.", "Las alertas se evalúan en este navegador: solo funcionan mientras Tradingspot esté abierto. También puedes crear una alerta con clic derecho sobre el gráfico.") }));
+            const indRow = h('label.oc-check', {}, indToggle, h('span', { text: tr("Send browser notification", "Notificar también las alertas de los indicadores (alertcondition / alert)") }));
             body.append(form, info, h('h4.oc-sub', { text: t("Alerts", "Alertas") }), list, indRow, h('h4.oc-sub', { text: 'Historial' }), logEl, h('div.oc-row', {}, permBtn));
 
             function paint(): void {
@@ -236,17 +236,17 @@ export function registerAlerts(): void {
                         { 'data-testid': 'alert-row' },
                         h('div', {}, h('b', { text: parts.name }), h('span.oc-muted', { text: ` ${parts.venue}` })),
                         h('div', { text: `${CONDITION_LABEL[a.condition]} ${formatPrice(a.level)} · ${a.once ? 'una vez' : 'cada vez'}${a.note ? ` · ${a.note}` : ''}` }),
-                        h('div.oc-muted', { text: `${a.active ? 'Activa' : 'Inactiva'}${q ? ` · último ${formatPrice(q.price)}` : ''}${a.triggeredAt ? ` · disparada ${fmtDate(a.triggeredAt)}` : ''}` }),
+                        h('div.oc-muted', { text: `${a.active ? tr("Active", "Activa") : tr("Inactive", "Inactiva")}${q ? ` · último ${formatPrice(q.price)}` : ''}${a.triggeredAt ? ` · disparada ${fmtDate(a.triggeredAt)}` : ''}` }),
                         h(
                             'div.oc-row-actions.show',
                             {},
-                            btn(a.active ? 'Pausar' : 'Reactivar', { text: a.active ? 'Pausar' : 'Reactivar', onClick: () => {
+                            btn(a.active ? tr("Pause", "Pausar") : 'Reactivar', { text: a.active ? tr("Pause", "Pausar") : 'Reactivar', onClick: () => {
                                 a.active = !a.active;
                                 lastPrice.delete(a.id);
                                 armed.delete(a.id);
                                 commit();
                             } }),
-                            btn('Abrir en el gráfico', { text: 'Ver', onClick: () => ctx.setSymbol(a.symbol) }),
+                            btn(tr("Open on chart", "Abrir en el gráfico"), { text: tr("View", "Ver"), onClick: () => ctx.setSymbol(a.symbol) }),
                             btn('Eliminar alerta', { icon: 'oc-trash', onClick: () => {
                                 alerts = alerts.filter((x) => x.id !== a.id);
                                 commit();

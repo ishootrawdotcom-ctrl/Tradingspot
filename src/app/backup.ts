@@ -1,4 +1,4 @@
-import { t } from './i18n';
+import { t, tr } from './i18n';
 // Full JSON backup: the chart workspace document (layouts, charts, drawings, indicators and
 // their parameters, scripts on the charts) plus every app store (library, watchlists, alerts,
 // preferences). JavaScript-mode consents are never exported nor imported: a backup can't make
@@ -99,7 +99,7 @@ export function runPendingBootAction(): { message: string; kind: 'success' | 'er
         if (action.kind === 'reset') {
             for (const key of appKeys()) localStorage.removeItem('oc.' + key);
             localStorage.removeItem(WORKSPACE_KEY);
-            return { message: 'Configuración restablecida.', kind: 'success' };
+            return { message: tr("Strategy settings", "Configuración restablecida."), kind: 'success' };
         }
         if (action.kind === 'import') {
             const error = applyBackup(action.backup);
@@ -133,7 +133,7 @@ export async function importBackup(ctx: WidgetContext): Promise<void> {
 function backupMenu(ctx: WidgetContext): void {
     const exportBtn = h('button.oc-btn.oc-btn-primary', { type: 'button', text: 'Exportar copia de seguridad (.json)', 'data-testid': 'backup-export' });
     const importBtn = h('button.oc-btn', { type: 'button', text: 'Importar copia de seguridad…', 'data-testid': 'backup-import' });
-    const resetBtn = h('button.oc-btn.oc-btn-danger', { type: 'button', text: 'Restablecer todo' });
+    const resetBtn = h('button.oc-btn.oc-btn-danger', { type: 'button', text: tr("Reset all", "Restablecer todo") });
     const body = h(
         'div.oc-form',
         {},
@@ -154,7 +154,7 @@ function backupMenu(ctx: WidgetContext): void {
     };
     resetBtn.onclick = async () => {
         dlg.hide();
-        if (!(await confirmDialog(ctx.host, 'Restablecer todo', 'Se borrarán gráficos, dibujos, scripts, listas, alertas y preferencias guardados en este navegador. ¿Continuar?', 'Borrar todo', true))) return;
+        if (!(await confirmDialog(ctx.host, tr("Reset all", "Restablecer todo"), 'Se borrarán gráficos, dibujos, scripts, listas, alertas y preferencias guardados en este navegador. ¿Continuar?', 'Borrar todo', true))) return;
         scheduleBootAction({ kind: 'reset' }, ctx);
     };
     dlg.show();

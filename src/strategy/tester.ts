@@ -1,4 +1,4 @@
-import { t } from '../app/i18n';
+import { t, tr } from '../app/i18n';
 // Strategy Tester panel. Every number comes from the engine (PineTS strategy runtime via
 // vela-pinets: `ScriptRun.strategy` and `run.trades()`); nothing is re-simulated here. The
 // equity curve is the running sum of the engine's closed-trade P&L.
@@ -15,17 +15,17 @@ const when = (t: number): string => new Date(t).toLocaleString('es', { dateStyle
 const PROP_KEYS = /^(initial_capital|commission_type|commission_value|default_qty_type|default_qty_value|slippage|pyramiding)$/;
 const PROP_LABELS: Record<string, string> = {
     initial_capital: 'Capital inicial',
-    commission_type: 'Tipo de comisión',
-    commission_value: 'Valor de comisión',
-    default_qty_type: 'Tipo de tamaño de orden',
-    default_qty_value: 'Tamaño de orden',
+    commission_type: tr("Commission type", "Tipo de comisión"),
+    commission_value: tr("Commission value", "Valor de comisión"),
+    default_qty_type: tr("Order size type", "Tipo de tamaño de orden"),
+    default_qty_value: tr("Order size", "Tamaño de orden"),
     slippage: 'Deslizamiento (ticks)',
-    pyramiding: 'Piramidación (entradas máx.)',
+    pyramiding: tr("Pyramiding (max entries)", "Piramidación (entradas máx.)"),
 };
 
 function equitySvg(initial: number, trades: readonly StrategyTrade[]): SVGSVGElement | HTMLElement {
     const closed = trades.filter((t) => !t.open && t.exit && typeof t.pnl === 'number').sort((a, b) => a.exit!.time - b.exit!.time);
-    if (closed.length < 2) return h('div.oc-empty', { text: 'La curva de capital aparece con 2 o más operaciones cerradas.' });
+    if (closed.length < 2) return h('div.oc-empty', { text: tr("The equity curve will appear once the strategy closes at least 2 trades.", "La curva de capital aparece con 2 o más operaciones cerradas.") });
     const pts = [initial];
     for (const t of closed) pts.push(pts[pts.length - 1]! + t.pnl!);
     const W = 300;
@@ -108,7 +108,7 @@ export function registerStrategyTester(): void {
                 const list = strategies();
                 content.replaceChildren();
                 if (!list.length) {
-                    content.append(h('div.oc-empty', { text: 'No hay estrategias en el gráfico. Agrega una (por ejemplo «Estrategia de ejemplo · Cruce EMA» desde Indicadores → Ejemplos) para ver sus resultados.' }));
+                    content.append(h('div.oc-empty', { text: tr("No active strategies on the chart yet.", "No hay estrategias en el gráfico. Agrega una (por ejemplo «Estrategia de ejemplo · Cruce EMA» desde Indicadores → Ejemplos) para ver sus resultados.") }));
                     return;
                 }
                 if (!selected || !list.some((s) => s.id === selected)) selected = list[0]!.id;
@@ -123,7 +123,7 @@ export function registerStrategyTester(): void {
                 const run = last.get(handle.id);
                 const st = run?.strategy;
                 if (!run || !st) {
-                    content.append(h('div.oc-empty', { text: 'Esperando la ejecución de la estrategia…' }));
+                    content.append(h('div.oc-empty', { text: tr("Waiting for strategy execution...", "Esperando la ejecución de la estrategia…") }));
                     return;
                 }
                 const trades = await run.trades();
@@ -133,14 +133,14 @@ export function registerStrategyTester(): void {
                     ['Beneficio neto', `${money(st.netPnl)} (${pct((st.netPnl / st.initialCapital) * 100)})`, st.netPnl >= 0 ? 'up' : 'down'],
                     ['Operaciones cerradas', String(total)],
                     ['% ganadoras', total ? pct((st.wins / total) * 100) : '—'],
-                    ['Factor de beneficio', st.grossLoss !== 0 ? ratio(st.grossProfit / Math.abs(st.grossLoss)) : st.grossProfit > 0 ? '∞' : '—'],
-                    ['Drawdown máximo', money(st.maxDrawdown), 'down'],
-                    ['Ganancia bruta', money(st.grossProfit), 'up'],
-                    ['Pérdida bruta', money(st.grossLoss), 'down'],
+                    [tr("Profit factor", "Factor de beneficio"), st.grossLoss !== 0 ? ratio(st.grossProfit / Math.abs(st.grossLoss)) : st.grossProfit > 0 ? '∞' : '—'],
+                    [tr("Max drawdown", "Drawdown máximo"), money(st.maxDrawdown), 'down'],
+                    [tr("Gross profit", "Ganancia bruta"), money(st.grossProfit), 'up'],
+                    [tr("Gross loss", "Pérdida bruta"), money(st.grossLoss), 'down'],
                     ['Capital inicial', money(st.initialCapital)],
                     ['Capital actual', money(st.equity)],
                     ['P&L abierto', money(st.openPnl), st.openPnl >= 0 ? 'up' : 'down'],
-                    ['Posición', st.position === 0 ? 'Sin posición' : `${st.position > 0 ? 'Larga' : 'Corta'} ${Math.abs(st.position)} @ ${money(st.avgPrice)}`],
+                    [tr("Position", "Posición"), st.position === 0 ? tr("Flat", "Sin posición") : `${st.position > 0 ? 'Larga' : 'Corta'} ${Math.abs(st.position)} @ ${money(st.avgPrice)}`],
                 ];
                 if (typeof st.sharpe === 'number') metrics.push(['Sharpe', ratio(st.sharpe)]);
                 if (typeof st.sortino === 'number') metrics.push(['Sortino', ratio(st.sortino)]);
@@ -154,7 +154,7 @@ export function registerStrategyTester(): void {
                     equitySvg(st.initialCapital, trades),
                 );
                 const props = propEditor(handle);
-                if (props) content.append(h('h4.oc-sub', { text: 'Configuración (capital, tamaño, comisión)' }), props);
+                if (props) content.append(h('h4.oc-sub', { text: tr("Strategy settings", "Configuración (capital, tamaño, comisión)") }), props);
                 const table = h('table.oc-trades', { 'data-testid': 'tester-trades' });
                 table.append(h('tr', {}, ...['#', 'Lado', 'Entrada', 'Salida', 'Cant.', 'P&L'].map((t) => h('th', { text: t }))));
                 [...trades].reverse().slice(0, 300).forEach((t, i) => {
@@ -172,7 +172,7 @@ export function registerStrategyTester(): void {
                     );
                 });
                 content.append(h('h4.oc-sub', { text: `Operaciones (${trades.length})` }), h('div.oc-table-wrap', {}, table));
-                content.append(h('p.oc-muted', { text: 'Resultados calculados por el motor de estrategias de PineTS sobre las velas cargadas en el gráfico. Un backtest no garantiza resultados futuros.' }));
+                content.append(h('p.oc-muted', { text: tr("Results calculated by the PineTS engine.", "Resultados calculados por el motor de estrategias de PineTS sobre las velas cargadas en el gráfico. Un backtest no garantiza resultados futuros.") }));
             }
 
             const schedule = (): void => {
