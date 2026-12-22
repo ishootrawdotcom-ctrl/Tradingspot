@@ -63,7 +63,7 @@ export function registerWatchlistPanel(): void {
         maxWidth: 560,
         mount(ctx, body, header) {
             body.classList.add('oc-panel', 'oc-watch');
-            const listSel = h('select.oc-select.oc-panel-head-select', { 'aria-label': 'Lista', 'data-testid': 'watch-list-select' });
+            const listSel = h('select.oc-select.oc-panel-head-select', { 'aria-label': tr("List", "Lista"), 'data-testid': 'watch-list-select' });
             listSel.addEventListener('change', () => store.setActive(listSel.value));
             header.slot.append(listSel);
 
@@ -137,7 +137,7 @@ export function registerWatchlistPanel(): void {
                     el.price.textContent = '—';
                     el.chg.textContent = '';
                     el.dot.className = 'oc-dot';
-                    el.dot.title = 'Sin datos todavía';
+                    el.dot.title = tr("No data yet", "Sin datos todavía");
                     return;
                 }
                 const prev = Number(el.price.dataset.v);

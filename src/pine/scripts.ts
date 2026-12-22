@@ -1,4 +1,4 @@
-import { t } from '../app/i18n';
+import { t, tr } from '../app/i18n';
 // Scripts on the chart: mode validation, the explicit consent gate of the JavaScript mode,
 // add / update / remove through Vela's public API, and their persistence (Vela's shell does
 // not persist script indicators added by a plugin, so the app stores them in the shell's
@@ -30,7 +30,7 @@ export function parseMeta(source: string): ScriptMeta {
         /(?<![\w.$])overlay\s*[:=]\s*true/.test(source) ||
         /^\s*indicator\s*\(\s*(["'`])(?:\\.|(?!\1).)*\1\s*,\s*(["'`])(?:\\.|(?!\2).)*\2\s*,\s*true\b/m.test(source);
     return {
-        title: decl ? decl[3]!.replace(/\\(.)/g, '$1').trim() || 'Sin título' : 'Sin título',
+        title: decl ? decl[3]!.replace(/\\(.)/g, '$1').trim() || tr("Untitled", "Sin título") : tr("Untitled", "Sin título"),
         overlay,
         kind: (decl?.[1] as ScriptMeta['kind']) ?? null,
         version: version ? Number(version[1]) : null,
@@ -39,19 +39,19 @@ export function parseMeta(source: string): ScriptMeta {
 
 /** Why `source` cannot run in `language`, in Spanish, or null when it can. */
 export function modeProblem(source: string, language: ScriptLanguage): string | null {
-    if (!source.trim()) return 'El editor está vacío.';
+    if (!source.trim()) return tr("Editor is empty.", "El editor está vacío.");
     const meta = parseMeta(source);
     if (language === 'pine') {
         if (meta.version === null) {
-            return 'Falta la línea «//@version=5» o «//@version=6» al comienzo del script. Si es código PineTS (JavaScript), cambia el modo a «PineTS (JavaScript)».';
+            return tr("Missing \"//@version=5\" or \"//@version=6\" at the top of the script.", "Falta la línea «//@version=5» o «//@version=6» al comienzo del script. Si es código PineTS (JavaScript), cambia el modo a «PineTS (JavaScript)».");
         }
         if (meta.version < 5) {
             return `Pine Script v${meta.version} no es compatible con PineTS (solo v5 y v6). Usa «Adaptar con IA» para convertirlo.`;
         }
-        if (meta.kind === 'library') return 'Las librerías (library) no se pueden agregar al gráfico: se importan desde otro script.';
+        if (meta.kind === 'library') return tr("Libraries cannot be added to the chart directly.", "Las librerías (library) no se pueden agregar al gráfico: se importan desde otro script.");
         return null;
     }
-    if (meta.version !== null) return 'Este código es Pine Script (tiene //@version). Cambia el modo a «Pine Script».';
+    if (meta.version !== null) return tr("This code is Pine Script (has //@version). Switch mode to \"Pine Script\".", "Este código es Pine Script (tiene //@version). Cambia el modo a «Pine Script».");
     return null;
 }
 

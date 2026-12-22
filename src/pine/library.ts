@@ -30,7 +30,7 @@ function sanitize(raw: unknown): LibraryScript | null {
     const now = Date.now();
     return {
         id: typeof r.id === 'string' && r.id ? r.id : uid('s'),
-        name: r.name.slice(0, 120) || 'Sin título',
+        name: r.name.slice(0, 120) || tr("Untitled", "Sin título"),
         description: typeof r.description === 'string' ? r.description.slice(0, 500) : '',
         source: r.source,
         language: r.language === 'pinets-js' ? 'pinets-js' : 'pine',

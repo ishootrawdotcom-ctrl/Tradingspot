@@ -53,7 +53,7 @@ export function validateBackup(raw: unknown): string | null {
         return 'El archivo no es una copia de seguridad de Tradingspot by TPFX.';
     }
     if (b.workspace !== null && (typeof b.workspace !== 'object' || !Array.isArray((b.workspace as { charts?: unknown }).charts))) {
-        return 'La copia de seguridad no contiene un estado de gráficos válido.';
+        return tr("Backup file does not contain a valid chart state.", "La copia de seguridad no contiene un estado de gráficos válido.");
     }
     return null;
 }
@@ -108,7 +108,7 @@ export function runPendingBootAction(): { message: string; kind: 'success' | 'er
     } catch {
         /* fall through */
     }
-    return { message: 'No se pudo aplicar la operación pendiente.', kind: 'error' };
+    return { message: tr("Could not apply pending operation.", "No se pudo aplicar la operación pendiente."), kind: 'error' };
 }
 
 export async function importBackup(ctx: WidgetContext): Promise<void> {
@@ -140,7 +140,7 @@ function backupMenu(ctx: WidgetContext): void {
         h('p', { text: 'Todo se guarda automáticamente en este navegador (último activo, temporalidad, indicadores y parámetros, dibujos, scripts, listas, alertas, tema y diseños). Usa la copia de seguridad para moverlo a otro equipo o guardarlo aparte.' }),
         exportBtn,
         importBtn,
-        h('p.oc-muted', { text: 'Por seguridad, la copia no incluye los permisos de ejecución de código JavaScript: se vuelven a pedir.' }),
+        h('p.oc-muted', { text: tr("For security, backups do not include JavaScript permissions: they will be asked again.", "Por seguridad, la copia no incluye los permisos de ejecución de código JavaScript: se vuelven a pedir.") }),
         resetBtn,
     );
     const dlg: Dialog = new Dialog({ title: t("Backup", "Copia de seguridad"), content: body, host: ctx.host, closeOnBackdrop: true, onOpenChange: (o) => !o && setTimeout(() => dlg.destroy(), 300) });

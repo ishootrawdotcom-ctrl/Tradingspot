@@ -86,8 +86,8 @@ export function registerLibraryPanel(): void {
                 h(
                     'div.oc-row.oc-wrap',
                     {},
-                    btn('Nuevo indicador Pine', { icon: 'oc-plus', text: 'Pine', onClick: () => void editor()?.newDoc('pine') }),
-                    btn('Nuevo indicador PineTS (JavaScript)', { icon: 'oc-plus', text: 'JS', onClick: () => void editor()?.newDoc('pinets-js') }),
+                    btn(tr("New Pine indicator", "Nuevo indicador Pine"), { icon: 'oc-plus', text: 'Pine', onClick: () => void editor()?.newDoc('pine') }),
+                    btn(tr("New PineTS (JavaScript) indicator", "Nuevo indicador PineTS (JavaScript)"), { icon: 'oc-plus', text: 'JS', onClick: () => void editor()?.newDoc('pinets-js') }),
                     btn('Importar archivos .pine / .js / .json', { text: t("Import", "Importar"), onClick: () => void importFiles() }),
                     btn('Exportar toda la biblioteca (.json)', { text: t("Export", "Exportar"), onClick: () => downloadText(`mis-indicadores-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ app: 'tradingspot', kind: 'library', scripts: lib.exportLibrary() }, null, 2), 'application/json') }),
                     btn('Volver a agregar los ejemplos que falten', { text: 'Ejemplos', onClick: () => {
@@ -129,7 +129,7 @@ export function registerLibraryPanel(): void {
                 });
                 list.replaceChildren();
                 if (!items.length) {
-                    list.append(h('div.oc-empty', { text: lib.scripts().length ? 'No hay scripts con esos filtros.' : 'Tu biblioteca está vacía. Crea un script o importa archivos .pine.' }));
+                    list.append(h('div.oc-empty', { text: lib.scripts().length ? 'No hay scripts con esos filtros.' : tr("Your library is empty. Create a script or import .pine files.", "Tu biblioteca está vacía. Crea un script o importa archivos .pine.") }));
                     return;
                 }
                 for (const s of items) {
@@ -153,7 +153,7 @@ export function registerLibraryPanel(): void {
                             btn(tr("Name, description and category", "Nombre, descripción y categoría"), { text: 'Datos', onClick: () => editDetails(ctx, s) }),
                             btn(t("Duplicate", "Duplicar"), { text: t("Duplicate", "Duplicar"), onClick: () => lib.duplicateScript(s.id) }),
                             btn('Exportar a archivo', { text: t("Export", "Exportar"), onClick: () => downloadText(lib.safeFileName(s.name) + lib.fileExtension(s.language), s.source) }),
-                            btn('Eliminar de la biblioteca', { icon: 'oc-trash', cls: 'oc-btn-danger-ghost', onClick: async () => {
+                            btn(tr("Remove from library", "Eliminar de la biblioteca"), { icon: 'oc-trash', cls: 'oc-btn-danger-ghost', onClick: async () => {
                                 if (await confirmDialog(ctx.host, 'Eliminar script', `¿Eliminar «${s.name}» de «Mis indicadores»? Los indicadores ya agregados al gráfico no se quitan.`, t("Delete", "Eliminar"), true)) lib.deleteScript(s.id);
                             } }),
                         ),

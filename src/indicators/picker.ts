@@ -92,7 +92,7 @@ export async function openIndicatorPicker(ctx: WidgetContext): Promise<void> {
     const paintCats = (): void => {
         cats.replaceChildren();
         for (const c of CATEGORIES) {
-            const count = c === 'En el gráfico' ? ctx.chart.indicators().length : null;
+            const count = c === tr("On chart", "En el gráfico") ? ctx.chart.indicators().length : null;
             const b = h('button.oc-picker-cat', { type: 'button', role: 'tab', 'aria-selected': c === category ? 'true' : 'false', 'data-cat': c }, c === t("Favorites", "Favoritos") ? icon('oc-star-fill') : null, h('span', { text: c }), count !== null ? h('span.oc-badge', { text: String(count) }) : null);
             b.onclick = () => {
                 category = c;
@@ -120,7 +120,7 @@ export async function openIndicatorPicker(ctx: WidgetContext): Promise<void> {
 
     const paintOnChart = (): void => {
         const handles = ctx.chart.indicators();
-        if (!handles.length) list.append(h('div.oc-empty', { text: 'No hay indicadores en el gráfico.' }));
+        if (!handles.length) list.append(h('div.oc-empty', { text: tr("No indicators on chart.", "No hay indicadores en el gráfico.") }));
         for (const ind of handles) {
             const title = ind.source ? parseMeta(ind.source).title : ind.title;
             const row = h(
@@ -133,7 +133,7 @@ export async function openIndicatorPicker(ctx: WidgetContext): Promise<void> {
                     ctx.stateChanged();
                     paint();
                 } }),
-                ind.source ? btn('Editar código', { icon: 'oc-code', onClick: () => {
+                ind.source ? btn(tr("Edit code", "Editar código"), { icon: 'oc-code', onClick: () => {
                     void editor()?.openIndicator(ind);
                     dlg.hide();
                 } }) : null,
@@ -158,7 +158,7 @@ export async function openIndicatorPicker(ctx: WidgetContext): Promise<void> {
         }
         for (const e of items) {
             const fav = favs.has(e.key);
-            const star = btn(fav ? 'Quitar de favoritos' : 'Agregar a favoritos', { icon: fav ? 'oc-star-fill' : 'oc-star', cls: 'oc-star' + (fav ? ' on' : '') });
+            const star = btn(fav ? 'Quitar de favoritos' : tr("Add to favorites", "Agregar a favoritos"), { icon: fav ? 'oc-star-fill' : 'oc-star', cls: 'oc-star' + (fav ? ' on' : '') });
             star.onclick = (ev) => {
                 ev.stopPropagation();
                 if (favs.has(e.key)) favs.delete(e.key);
@@ -171,7 +171,7 @@ export async function openIndicatorPicker(ctx: WidgetContext): Promise<void> {
                 { role: 'button', tabindex: 0, 'data-testid': 'picker-row', 'data-key': e.key, title: t("Add to chart", "Agregar al gráfico") },
                 star,
                 h('span.oc-picker-title', { text: e.title }),
-                h('span.oc-muted', { text: e.kind === 'native' ? e.category : `${e.example ? 'Ejemplo' : 'Mi indicador'} · ${e.category}` }),
+                h('span.oc-muted', { text: e.kind === 'native' ? e.category : `${e.example ? 'Ejemplo' : tr("My indicator", "Mi indicador")} · ${e.category}` }),
             );
             const add = async (): Promise<void> => {
                 if (e.kind === 'native') {

@@ -122,7 +122,7 @@ export function pickDialog<T>(host: HTMLElement, title: string, items: T[], rend
                 row.onclick = () => finish(item);
                 list.append(row);
             }
-            if (!list.childElementCount) list.append(h('div.oc-empty', { text: 'Sin resultados.' }));
+            if (!list.childElementCount) list.append(h('div.oc-empty', { text: tr("No results.", "Sin resultados.") }));
         };
         search.addEventListener('input', paint);
         paint();

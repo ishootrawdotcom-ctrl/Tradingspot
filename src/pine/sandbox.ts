@@ -1,3 +1,4 @@
+import { tr } from '../app/i18n';
 // Isolated execution unit for every user script (Pine Script and PineTS JavaScript).
 //
 // The official, unmodified @luxalgo/vela-pinets worker code (extracted at build time by the
@@ -93,7 +94,7 @@ addEventListener('message', (e) => {
       timer = setInterval(() => {
         if (!worker) return;
         const now = Date.now();
-        if (!booted && now - bootAt > ${BOOT_MS}) return fail('boot-failed', 'el motor no terminó de iniciar');
+        if (!booted && now - bootAt > ${BOOT_MS}) return fail('boot-failed', tr("engine failed to initialize", "el motor no terminó de iniciar"));
         if (booted && now - lastPong > ${HUNG_MS}) return fail('hung', '');
         worker.postMessage({ __ocPing: ++seq });
       }, 1000);
@@ -119,7 +120,7 @@ const units = new Set<SandboxedWorker>();
  * Kill the running units of one language (or all): every script they were running reports
  * `reason` as its error and the next run boots a fresh unit. Returns how many were killed.
  */
-export function stopScripts(language?: SandboxLanguage, reason = 'Ejecución detenida por el usuario.'): number {
+export function stopScripts(language?: SandboxLanguage, reason = tr("Execution stopped by user.", "Ejecución detenida por el usuario.")): number {
     let n = 0;
     for (const u of units) if ((!language || u.language === language) && u.kill(reason)) n++;
     return n;

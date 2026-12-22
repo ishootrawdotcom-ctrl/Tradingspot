@@ -66,7 +66,7 @@ class PineEditor {
 
     constructor(private readonly ctx: WidgetContext) {
         const stored = load<EditorDoc | null>('editorDoc', null);
-        this.doc = stored && typeof stored.source === 'string' ? stored : { name: 'Mi indicador', language: 'pine', source: BLANK_PINE };
+        this.doc = stored && typeof stored.source === 'string' ? stored : { name: tr("My indicator", "Mi indicador"), language: 'pine', source: BLANK_PINE };
         this.savedSource = this.doc.libId ? (lib.getScript(this.doc.libId)?.source ?? '') : '';
 
         this.nameEl = h('span.oc-ed-name', { title: 'Nombre del script' });
@@ -77,7 +77,7 @@ class PineEditor {
         this.modeSel.addEventListener('change', () => this.setLanguage(this.modeSel.value as ScriptLanguage));
 
         this.codeEl = h('div.oc-ed-code', { 'data-testid': 'editor-code' });
-        this.fallback = h('textarea.oc-ed-fallback', { spellcheck: 'false', 'aria-label': 'Código' });
+        this.fallback = h('textarea.oc-ed-fallback', { spellcheck: 'false', 'aria-label': tr("Code", "Código") });
         this.consoleEl = h('div.oc-ed-console', { role: 'log', 'aria-live': 'polite', 'data-testid': 'editor-console' });
 
         const resize = h('div.oc-ed-resize', { title: 'Arrastra para cambiar la altura' });
@@ -90,18 +90,18 @@ class PineEditor {
             h(
                 'div.oc-ed-group',
                 {},
-                btn('Nuevo script', { text: 'Nuevo', onClick: () => void this.newDoc(), testid: 'ed-new' }),
-                btn('Abrir de «Mis indicadores»', { text: 'Abrir', onClick: () => void this.openFromLibrary(), testid: 'ed-open' }),
-                btn('Guardar en «Mis indicadores» (Ctrl+S)', { text: 'Guardar', onClick: () => void this.saveToLibrary(), testid: 'ed-save' }),
-                btn('Duplicar como un script nuevo', { text: 'Duplicar', onClick: () => void this.duplicate() }),
-                btn('Renombrar', { text: 'Renombrar', onClick: () => void this.rename() }),
-                btn('Importar archivo .pine / .js', { text: 'Importar', onClick: () => void this.importFiles() }),
-                btn('Exportar a archivo', { text: 'Exportar', onClick: () => this.exportFile() }),
+                btn(tr("New script", "Nuevo script"), { text: tr("New", "Nuevo"), onClick: () => void this.newDoc(), testid: 'ed-new' }),
+                btn(tr("Open from \"My Indicators\"", "Abrir de «Mis indicadores»"), { text: tr("Open", "Abrir"), onClick: () => void this.openFromLibrary(), testid: 'ed-open' }),
+                btn(tr("Save to \"My Indicators\" (Ctrl+S)", "Guardar en «Mis indicadores» (Ctrl+S)"), { text: tr("Save", "Guardar"), onClick: () => void this.saveToLibrary(), testid: 'ed-save' }),
+                btn(tr("Duplicate as new script", "Duplicar como un script nuevo"), { text: tr("Duplicate", "Duplicar"), onClick: () => void this.duplicate() }),
+                btn(tr("Rename", "Renombrar"), { text: tr("Rename", "Renombrar"), onClick: () => void this.rename() }),
+                btn(tr("Import .pine / .js file", "Importar archivo .pine / .js"), { text: tr("Import", "Importar"), onClick: () => void this.importFiles() }),
+                btn(tr("Export to file", "Exportar a archivo"), { text: tr("Export", "Exportar"), onClick: () => this.exportFile() }),
             ),
             h(
                 'div.oc-ed-group',
                 {},
-                btn('Ejecutar: agrega o actualiza el indicador vinculado (Ctrl+Enter)', { icon: 'oc-play', text: 'Ejecutar', cls: 'oc-btn-primary', onClick: () => void this.run(), testid: 'ed-run' }),
+                btn(tr("Run: add or update linked indicator (Ctrl+Enter)", "Ejecutar: agrega o actualiza el indicador vinculado (Ctrl+Enter)"), { icon: 'oc-play', text: tr("Run", "Ejecutar"), cls: 'oc-btn-primary', onClick: () => void this.run(), testid: 'ed-run' }),
                 btn(tr("Add a new instance to the chart", "Agregar una instancia nueva al gráfico"), { icon: 'oc-plus', text: 'Agregar al gráfico', onClick: () => void this.addNew(), testid: 'ed-add' }),
                 btn(tr("Update linked indicator with this code", "Actualizar el indicador vinculado con este código"), { text: 'Actualizar indicador', onClick: () => void this.updateLinked(), testid: 'ed-update' }),
                 btn(tr("Remove linked indicator from chart", "Eliminar del gráfico el indicador vinculado"), { icon: 'oc-trash', text: 'Eliminar del gráfico', onClick: () => this.removeLinked(), testid: 'ed-remove' }),
@@ -110,9 +110,9 @@ class PineEditor {
             h(
                 'div.oc-ed-group',
                 {},
-                btn('Copia un prompt para convertir este código a PineTS con una IA', { icon: 'oc-ai', text: 'Adaptar con IA', cls: 'oc-btn-ai', onClick: () => void this.adaptWithAi(), testid: 'ed-ai' }),
-                btn('Abrir ChatGPT en una pestaña nueva', { text: 'ChatGPT', onClick: () => window.open(AI_LINKS.chatgpt, '_blank', 'noopener,noreferrer') }),
-                btn('Abrir Claude en una pestaña nueva', { text: 'Claude', onClick: () => window.open(AI_LINKS.claude, '_blank', 'noopener,noreferrer') }),
+                btn(tr("Copy an AI prompt to adapt this code to PineTS", "Copia un prompt para convertir este código a PineTS con una IA"), { icon: 'oc-ai', text: tr("Adapt with AI", "Adaptar con IA"), cls: 'oc-btn-ai', onClick: () => void this.adaptWithAi(), testid: 'ed-ai' }),
+                btn(tr("Open ChatGPT in a new tab", "Abrir ChatGPT en una pestaña nueva"), { text: 'ChatGPT', onClick: () => window.open(AI_LINKS.chatgpt, '_blank', 'noopener,noreferrer') }),
+                btn(tr("Open Claude in a new tab", "Abrir Claude en una pestaña nueva"), { text: 'Claude', onClick: () => window.open(AI_LINKS.claude, '_blank', 'noopener,noreferrer') }),
             ),
             h(
                 'div.oc-ed-group.oc-ed-right',
@@ -135,7 +135,7 @@ class PineEditor {
             }
         });
         this.paintHeader();
-        this.log('info', `Editor listo · PineTS ${VERSIONS.pinets}. Modo «Pine Script»: v5/v6 nativo. Modo «PineTS (JavaScript)»: requiere tu permiso y corre aislado.`);
+        this.log('info', `${tr('Editor ready ·', 'Editor listo ·')} PineTS ${VERSIONS.pinets}. ${tr('Mode «Pine Script»: native v5/v6.', 'Modo «Pine Script»: v5/v6 nativo.')} ${tr('Mode «PineTS (JavaScript)»: sandboxed.', 'Modo «PineTS (JavaScript)»: requiere tu permiso y corre aislado.')}`);
 
         ctx.fullscreen.onDidChange((on) => {
             if (on && this.isOpen) {
@@ -252,7 +252,7 @@ class PineEditor {
                 this.paintHeader();
                 this.persistDoc();
             });
-            this.log('warn', 'No se pudo cargar Monaco; se usa un editor de texto simple.');
+            this.log('warn', tr("Monaco could not load; using simple text editor.", "No se pudo cargar Monaco; se usa un editor de texto simple."));
         }
     }
 
@@ -314,7 +314,7 @@ class PineEditor {
         const dirty = this.doc.libId ? this.source() !== this.savedSource : true;
         this.dirtyEl.style.visibility = dirty ? 'visible' : 'hidden';
         const l = this.linked();
-        this.linkEl.textContent = l ? `vinculado: ${parseMeta(l.source ?? '').title}` : 'sin vincular al gráfico';
+        this.linkEl.textContent = l ? `vinculado: ${parseMeta(l.source ?? '').title}` : tr("not linked to chart", "sin vincular al gráfico");
         this.linkEl.classList.toggle('on', !!l);
     }
 
@@ -354,14 +354,14 @@ class PineEditor {
             this.editor?.revealLineInCenter(line);
         }
         if (/is not a function|is not defined|not supported|unsupported|no soportad/i.test(message)) {
-            this.log('info', 'Parece una función que PineTS no soporta. Puedes usar «Adaptar con IA» para generar una versión compatible.');
+            this.log('info', tr("Unsupported PineTS function. Use \"Adapt with AI\" to generate a compatible version.", "Parece una función que PineTS no soporta. Puedes usar «Adaptar con IA» para generar una versión compatible."));
         }
     }
 
     private watch(handle: IndicatorHandle): void {
         this.errorSub?.();
         const offErr = handle.on('error', ({ error }) => {
-            if (handle.id === this.doc.linkedId) this.reportError('Error de ejecución', error.message);
+            if (handle.id === this.doc.linkedId) this.reportError(tr("Runtime error", "Error de ejecución"), error.message);
         });
         const offRun = this.ctx.chart.on('script:run', (run) => {
             if (run.id !== handle.id) return;
@@ -381,7 +381,7 @@ class PineEditor {
             return false;
         }
         if (this.doc.language === 'pinets-js' && !(await ensureConsent(this.ctx.host, source, parseMeta(source).title))) {
-            this.log('warn', 'Ejecución cancelada: no se dio permiso para ejecutar JavaScript.');
+            this.log('warn', tr("Execution cancelled: JavaScript permission was not granted.", "Ejecución cancelada: no se dio permiso para ejecutar JavaScript."));
             return false;
         }
         return true;
@@ -425,7 +425,7 @@ class PineEditor {
     async updateLinked(): Promise<void> {
         const handle = this.linked();
         if (!handle) {
-            this.log('warn', 'No hay un indicador vinculado en este gráfico. Usa «Ejecutar» o «Agregar al gráfico».');
+            this.log('warn', tr("No linked indicator on this chart. Use \"Run\" or \"Add to chart\".", "No hay un indicador vinculado en este gráfico. Usa «Ejecutar» o «Agregar al gráfico»."));
             return;
         }
         if ((handle.language ?? 'pine') !== this.doc.language) {
@@ -438,7 +438,7 @@ class PineEditor {
         this.log('info', 'Actualizando el indicador vinculado…');
         const res = await updateScript(handle, source);
         if (!res.ok) {
-            this.reportError('Error al actualizar (sigue corriendo la versión anterior)', res.error ?? 'desconocido');
+            this.reportError(tr("Update error (previous version still running)", "Error al actualizar (sigue corriendo la versión anterior)"), res.error ?? 'desconocido');
             return;
         }
         this.lastError = null;
@@ -451,7 +451,7 @@ class PineEditor {
     removeLinked(): void {
         const handle = this.linked();
         if (!handle) {
-            this.log('warn', 'No hay un indicador vinculado en este gráfico.');
+            this.log('warn', tr("No linked indicator on this chart.", "No hay un indicador vinculado en este gráfico."));
             return;
         }
         handle.remove();
@@ -460,12 +460,12 @@ class PineEditor {
         this.persistDoc();
         this.paintHeader();
         this.ctx.stateChanged();
-        this.log('ok', 'Indicador eliminado del gráfico.');
+        this.log('ok', tr("Indicator removed from chart.", "Indicador eliminado del gráfico."));
     }
 
     stop(): void {
         const lang = this.doc.language;
-        const n = stopScripts(lang, 'Ejecución detenida por el usuario.');
+        const n = stopScripts(lang, tr("Execution stopped by user.", "Ejecución detenida por el usuario."));
         const linked = this.linked();
         if (linked) linked.setVisible(false);
         // The unit is shared by the scripts of this mode: restart the others in a fresh one.
@@ -474,19 +474,19 @@ class PineEditor {
             h.setVisible(false);
             h.setVisible(true);
         }
-        this.log(n ? 'ok' : 'info', n ? `Ejecución detenida (${LANGUAGE_LABEL[lang]}). El indicador vinculado quedó oculto; vuelve a mostrarlo o pulsa «Ejecutar».` : 'No había ejecuciones activas en este modo.');
+        this.log(n ? 'ok' : 'info', n ? `Ejecución detenida (${LANGUAGE_LABEL[lang]}). El indicador vinculado quedó oculto; vuelve a mostrarlo o pulsa «Ejecutar».` : tr("No active runs in this mode.", "No había ejecuciones activas en este modo."));
     }
 
     // ── Library actions ─────────────────────────────────────────────────────────────
     async newDoc(language?: ScriptLanguage): Promise<void> {
         if (!(await this.confirmDiscard())) return;
         const lang = language ?? this.doc.language;
-        this.loadDoc({ name: lang === 'pine' ? 'Mi indicador' : 'Mi indicador JS', language: lang, source: lang === 'pine' ? BLANK_PINE : BLANK_JS });
+        this.loadDoc({ name: lang === 'pine' ? tr("My indicator", "Mi indicador") : tr("My JS indicator", "Mi indicador JS"), language: lang, source: lang === 'pine' ? BLANK_PINE : BLANK_JS });
         this.log('info', 'Script nuevo.');
     }
 
     async openFromLibrary(): Promise<void> {
-        const pick = await pickDialog(this.ctx.host, 'Abrir de «Mis indicadores»', lib.scripts(), (s) => ({
+        const pick = await pickDialog(this.ctx.host, tr("Open from \"My Indicators\"", "Abrir de «Mis indicadores»"), lib.scripts(), (s) => ({
             label: `${s.favorite ? '★ ' : ''}${s.name}`,
             detail: `${LANGUAGE_LABEL[s.language]} · ${s.category} · ${fmtDate(s.updatedAt)}`,
         }));
@@ -536,7 +536,7 @@ class PineEditor {
     }
 
     async duplicate(): Promise<void> {
-        const name = await promptDialog(this.ctx.host, 'Duplicar script', 'Nombre de la copia', `${this.doc.name} (copia)`);
+        const name = await promptDialog(this.ctx.host, tr("Duplicate script", "Duplicar script"), 'Nombre de la copia', `${this.doc.name} (copia)`);
         if (!name) return;
         const s = lib.createScript({ name, source: this.source(), language: this.doc.language });
         this.loadDoc({ libId: s.id, name: s.name, language: s.language, source: s.source });
@@ -577,7 +577,7 @@ class PineEditor {
     async adaptWithAi(): Promise<void> {
         const ok = await copyAiPrompt(this.source(), this.lastError);
         if (ok) {
-            this.log('ok', 'Prompt «Adaptar con IA» copiado al portapapeles (incluye versión de PineTS, error y código). Pégalo en ChatGPT o Claude; luego pega aquí el código devuelto y usa el modo «PineTS (JavaScript)» si te devuelve JavaScript.');
+            this.log('ok', tr("AI Adapt prompt copied to clipboard. Paste it into ChatGPT or Claude, then paste the returned code here.", "Prompt «Adaptar con IA» copiado al portapapeles (incluye versión de PineTS, error y código). Pégalo en ChatGPT o Claude; luego pega aquí el código devuelto y usa el modo «PineTS (JavaScript)» si te devuelve JavaScript."));
             this.ctx.toast('Prompt copiado al portapapeles', 'success');
         } else {
             this.log('error', 'No se pudo copiar al portapapeles.');
@@ -611,7 +611,7 @@ export function registerEditor(): void {
     registerLegendAction({
         id: 'oc.edit-code',
         icon: 'oc-code',
-        tooltip: 'Editar código',
+        tooltip: tr("Edit code", "Editar código"),
         order: -10,
         when: (ind) => typeof ind.source === 'string',
         run: (_ctx, ind) => void current?.openIndicator(ind),

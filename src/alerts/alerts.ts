@@ -247,7 +247,7 @@ export function registerAlerts(): void {
                                 commit();
                             } }),
                             btn(tr("Open on chart", "Abrir en el gráfico"), { text: tr("View", "Ver"), onClick: () => ctx.setSymbol(a.symbol) }),
-                            btn('Eliminar alerta', { icon: 'oc-trash', onClick: () => {
+                            btn(tr("Delete alert", "Eliminar alerta"), { icon: 'oc-trash', onClick: () => {
                                 alerts = alerts.filter((x) => x.id !== a.id);
                                 commit();
                             } }),
@@ -255,7 +255,7 @@ export function registerAlerts(): void {
                     );
                     list.append(row);
                 }
-                logEl.replaceChildren(...(logEntries.length ? logEntries.slice(0, 30).map((l) => h('div.oc-log', {}, h('span.oc-log-time', { text: fmtDate(l.time) }), h('span', { text: l.text }))) : [h('div.oc-empty', { text: 'Sin alertas disparadas.' })]));
+                logEl.replaceChildren(...(logEntries.length ? logEntries.slice(0, 30).map((l) => h('div.oc-log', {}, h('span.oc-log-time', { text: fmtDate(l.time) }), h('span', { text: l.text }))) : [h('div.oc-empty', { text: tr("No triggered alerts.", "Sin alertas disparadas.") })]));
             }
 
             const off = alertsChanged.on(paint);
