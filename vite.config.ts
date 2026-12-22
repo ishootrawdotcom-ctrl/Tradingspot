@@ -35,6 +35,13 @@ function velaPinetsWorker(): Plugin {
 }
 
 export default defineConfig({
+  define: {
+    __APP_VERSION__: JSON.stringify('1.0.0'),
+    __PINETS_VERSION__: JSON.stringify('0.13.1'),
+    __VELA_VERSION__: JSON.stringify('0.11.3'),
+    __VELA_PINETS_VERSION__: JSON.stringify('0.3.6'),
+  },
+
   base: '/Tradingspot/',
   plugins: [velaPinetsWorker(), macroData(), extraFeeds()],
   build: {
