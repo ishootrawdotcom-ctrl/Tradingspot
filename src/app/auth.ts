@@ -45,34 +45,59 @@ export function logout(): void {
 
 // Client-side Google Sign-In flow (GIS / Popup with fast fallback)
 export async function triggerGoogleSignIn(): Promise<void> {
-  // If a Google Client ID is configured in localStorage or meta, use GIS
-  const customClientId = localStorage.getItem('ts:google_client_id');
-  if (customClientId && (window as any).google?.accounts?.id) {
-    (window as any).google.accounts.id.prompt();
+  const clientId = localStorage.getItem('ts:google_client_id') || (window as any).__GOOGLE_CLIENT_ID__;
+
+  if (!clientId) {
+    const entered = window.prompt(
+      t(
+        'To connect REAL Google Sign-In, paste your free Google Client ID (from console.cloud.google.com). Or enter your email to test now:',
+        'Para activar la ventana REAL de Google, pega tu Google Client ID gratuito. O ingresa tu email para probar ahora:',
+      ),
+      '',
+    );
+    if (!entered) return;
+    if (entered.includes('.apps.googleusercontent.com')) {
+      localStorage.setItem('ts:google_client_id', entered.trim());
+      alert(t('Google Client ID saved! Click Continue with Google again.', '¡Google Client ID guardado! Vuelve a darle clic a Continuar con Google.'));
+      return;
+    }
+    if (entered.includes('@')) {
+      const email = entered.trim();
+      const name = email.split('@')[0]!.replace(/[._]/g, ' ').toUpperCase();
+      const avatar = `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(name)}&backgroundColor=51dfc5&textColor=0b0e14`;
+      setCurrentUser({ id: 'user-' + Date.now(), name, email, avatar });
+      return;
+    }
     return;
   }
 
-  // Instant Google Account Prompt
-  const defaultName = 'Eduardo Trader';
-  const input = window.prompt(
-    t(
-      'Enter your Google Account email to simulate Sign-In (or configure your Google Client ID):',
-      'Ingresa tu correo de cuenta de Google para iniciar sesión:',
-    ),
-    'trader@gmail.com',
-  );
-  if (!input || !input.includes('@')) return;
-
-  const email = input.trim();
-  const name = email.split('@')[0]!.replace(/[._]/g, ' ').toUpperCase();
-  const avatar = `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(name)}&backgroundColor=51dfc5&textColor=0b0e14`;
-
-  setCurrentUser({
-    id: 'google-' + Math.random().toString(36).slice(2, 9),
-    name,
-    email,
-    avatar,
-  });
+  // Official Google Sign-In Popup
+  if ((window as any).google?.accounts?.id) {
+    (window as any).google.accounts.id.initialize({
+      client_id: clientId,
+      callback: (response: any) => {
+        try {
+          const base64Url = response.credential.split('.')[1];
+          const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+          const payload = JSON.parse(decodeURIComponent(atob(base64).split('').map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join('')));
+          setCurrentUser({
+            id: payload.sub,
+            name: payload.name || payload.email.split('@')[0],
+            email: payload.email,
+            avatar: payload.picture || '/brand/tpfx-wolf.png',
+          });
+        } catch {
+          alert('Error al procesar cuenta de Google');
+        }
+      },
+    });
+    (window as any).google.accounts.id.prompt();
+  } else {
+    // Direct Google OAuth2 fallback popup window
+    const redirectUri = window.location.origin;
+    const url = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(clientId)}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=token&scope=email%20profile`;
+    window.open(url, 'google_login', 'width=500,height=600');
+  }
 }
 
 export function showAuthModal(forced = false): void {
