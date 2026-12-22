@@ -1,3 +1,5 @@
+import { applyPendingCloudRestore, startCloudSync } from './app/firebase';
+applyPendingCloudRestore();
 import { showAuthModal, getCurrentUser } from './app/auth';
 import { getLang } from './app/i18n';
 import { bootNotice } from './app/boot';
