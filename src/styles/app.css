@@ -1048,5 +1048,5 @@ html[data-oc-theme='light'] .vela-widget-topbar [data-action-id='oc.brand'] {
 .ts-community-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
 .ts-cta-btn { flex: 1; min-width: 170px; text-align: center; padding: 9px 12px; border-radius: 8px; font-weight: 600; font-size: 13px; text-decoration: none; transition: opacity .15s; }
 .ts-cta-btn:hover { opacity: 0.88; }
-.ts-cta-tg { background: #229ED9; color: #ffffff; }
-.ts-cta-web { background: #51dfc5; color: #0b0e14; }
+.oc-about a.ts-cta-tg, a.ts-cta-tg { background: #229ED9; color: #ffffff !important; text-decoration: none !important; }
+.oc-about a.ts-cta-web, a.ts-cta-web { background: #51dfc5; color: #0b0e14 !important; text-decoration: none !important; }
