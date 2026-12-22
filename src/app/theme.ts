@@ -1,3 +1,4 @@
+import { getCurrentUser, isGuestMode, showAuthModal, showUserAccountModal } from './auth';
 import { getLang, toggleLang, t } from './i18n';
 // Visual identity: Tradingspot by TPFX dark/light themes (Vela's theme registry), the brand button and
 // the theme toggle in the topbar, and the "Acerca de" dialog with versions and attributions.
@@ -134,7 +135,19 @@ export function registerThemeActions(): void {
         run: (ctx) => aboutDialog(ctx),
     });
     registerWidgetAction({
-        id: 'ts.community',
+        id: 'ts.auth',
+    target: 'topbar',
+    label: (() => {
+      const u = getCurrentUser();
+      return u ? u.name.split(' ')[0]! : (isGuestMode() ? t('Guest Mode', 'Modo Invitado') : t('Log In', 'Iniciar Sesión'));
+    })(),
+    run: () => {
+      if (getCurrentUser()) showUserAccountModal();
+      else showAuthModal(true);
+    },
+  });
+  registerWidgetAction({
+    id: 'ts.community',
     target: 'topbar',
     icon: 'ts-community',
     label: t('Free Community', 'Comunidad Gratis'),

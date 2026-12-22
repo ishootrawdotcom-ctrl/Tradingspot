@@ -1,3 +1,4 @@
+import { showAuthModal, getCurrentUser } from './app/auth';
 import { getLang } from './app/i18n';
 import { bootNotice } from './app/boot';
 import { VelaWorkspace } from '@luxalgo/vela/workspace';
@@ -88,7 +89,7 @@ const ws = new VelaWorkspace('#app', {
     timeframes: ['1', '3', '5', '15', '30', '60', '120', '240', '360', '480', '720', 'D', '3D', 'W', 'M'],
     topbar: {
         left: ['oc.brand', 'symbol', 'compare', 'timeframes', 'style', 'indicators', 'oc.editor', 'oc.replay', 'layout', 'undo-redo'],
-        right: ['oc.status', 'actions', 'alerts', 'ts.community', 'ts.lang', 'oc.theme', 'oc.backup', 'screenshot', 'fullscreen'],
+        right: ['oc.status', 'actions', 'alerts', 'ts.auth', 'ts.community', 'ts.lang', 'oc.theme', 'oc.backup', 'screenshot', 'fullscreen'],
     },
     sidebar: { top: ['oc.watchlist', 'oc.alerts', 'oc.library', 'oc.tester', '|', 'objects', 'dataWindow'] },
     persist: WORKSPACE_KEY,
