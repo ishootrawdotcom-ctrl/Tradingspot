@@ -79,7 +79,7 @@ function aboutDialog(ctx: WidgetContext): void {
     body.innerHTML = `
     <div class="oc-about-head">
       <span class="oc-about-logo"></span>
-      <img class="ts-about-wolf" src="/brand/tpfx-wolf.png" alt="TPFX">
+      <img class="ts-about-wolf" src="./brand/tpfx-wolf.png" alt="TPFX">
       <div><b>Tradingspot by TPFX</b><small>v${VERSIONS.app} · ${t('free & open access', 'uso personal, gratuito')}</small></div>
     </div>
     <p>${t(
@@ -87,7 +87,7 @@ function aboutDialog(ctx: WidgetContext): void {
       'Plataforma de análisis técnico. Datos de mercado públicos de Binance, Coinbase, Hyperliquid y Kraken (sin claves de API).',
     )}</p>
     <div class="ts-creator-card">
-      <img class="ts-creator-avatar" src="/brand/eduardo.jpg" alt="Eduardo Rincón">
+      <img class="ts-creator-avatar" src="./brand/eduardo.jpg" alt="Eduardo Rincón">
       <div class="ts-creator-info">
         <div class="ts-creator-name">Eduardo Rincón <span class="ts-badge">TPFX</span></div>
         <div class="ts-creator-role">${t('Trader & Founder · Team Profits FX', 'Trader y Fundador · Team Profits FX')}</div>
@@ -110,11 +110,11 @@ function communityDialog(ctx: WidgetContext): void {
   body.className = 'oc-about';
   body.innerHTML = `
     <div class="oc-about-head">
-      <img class="ts-about-wolf" src="/brand/tpfx-wolf.png" alt="TPFX">
+      <img class="ts-about-wolf" src="./brand/tpfx-wolf.png" alt="TPFX">
       <div><b>${t('Free Trading Community · TPFX', 'Comunidad Gratuita de Trading · TPFX')}</b><small>Tradingspot by TPFX</small></div>
     </div>
     <div class="ts-creator-card">
-      <img class="ts-creator-avatar" src="/brand/eduardo.jpg" alt="Eduardo Rincón">
+      <img class="ts-creator-avatar" src="./brand/eduardo.jpg" alt="Eduardo Rincón">
       <div class="ts-creator-info">
         <div class="ts-creator-name">Eduardo Rincón <span class="ts-badge">TPFX</span></div>
         <div class="ts-creator-role">${t('Trader & Founder · Team Profits FX', 'Trader y Fundador · Team Profits FX')}</div>

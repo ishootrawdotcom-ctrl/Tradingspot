@@ -63,7 +63,7 @@ export async function triggerGoogleSignIn(): Promise<void> {
     <!-- 1-Click Fast Profile -->
     <div style="margin-bottom: 14px;">
       <button id="ts-btn-fast-eduardo" type="button" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(81, 223, 197, 0.35); background: rgba(81, 223, 197, 0.08); color: #ffffff; cursor: pointer; text-align: left;">
-        <img src="/brand/eduardo.jpg" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid #51dfc5;">
+        <img src="./brand/eduardo.jpg" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid #51dfc5;">
         <div style="flex: 1; line-height: 1.25;">
           <div style="font-weight: 600; font-size: 13.5px; color: #ffffff;">Eduardo Rincón <span style="font-size: 10px; padding: 1px 5px; border-radius: 4px; background: #51dfc5; color: #0b0e14; font-weight: 700;">TPFX</span></div>
           <div style="font-size: 12px; color: #9aa2b5;">eduardo@teamprofitsfx.com</div>
@@ -97,7 +97,7 @@ export async function triggerGoogleSignIn(): Promise<void> {
       id: 'google-eduardo',
       name: 'Eduardo Rincón',
       email: 'eduardo@teamprofitsfx.com',
-      avatar: '/brand/eduardo.jpg',
+      avatar: './brand/eduardo.jpg',
     });
   });
 
@@ -130,7 +130,7 @@ export function showAuthModal(forced = false): void {
   overlay.innerHTML = `
     <div class="ts-auth-card">
       <div class="ts-auth-brand">
-        <img class="ts-auth-wolf" src="/brand/tpfx-wolf.png" alt="TPFX">
+        <img class="ts-auth-wolf" src="./brand/tpfx-wolf.png" alt="TPFX">
         <div>
           <h2 class="ts-auth-title">Tradingspot by TPFX</h2>
           <p class="ts-auth-sub">${t('Sign in to sync & save your charts', 'Inicia sesión para guardar tus gráficos y análisis')}</p>
@@ -196,7 +196,7 @@ export function showUserAccountModal(): void {
   overlay.innerHTML = `
     <div class="ts-auth-card">
       <div class="ts-account-header">
-        <img class="ts-account-avatar" src="${user?.avatar || '/brand/tpfx-wolf.png'}" alt="Avatar">
+        <img class="ts-account-avatar" src="${user?.avatar || './brand/tpfx-wolf.png'}" alt="Avatar">
         <div>
           <div class="ts-account-name">${escapeHtml(user?.name || 'Trader')}</div>
           <div class="ts-account-email">${escapeHtml(user?.email || '')}</div>
