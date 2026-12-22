@@ -34,7 +34,14 @@ export function registerThemes(): void {
             base: 'dark',
             accent: BRAND.green,
             radius: 'md',
-            colors: { background: BRAND.ink, grid: '#0B1F1C', border: '#123430', up: BRAND.green, down: '#EF5350', accent: BRAND.green },
+            colors: {
+        background: '#E0E3EB',
+        grid: 'rgba(0, 0, 0, 0.06)',
+        border: '#000000',
+        up: '#84B88A',
+        down: '#000000',
+        accent: '#84B88A',
+      },
             tokens: { font: BRAND_FONT, 'accent-bright': '#2EB5A3', 'fg-on-fill': '#FFFFFF', 'surface-elev': BRAND.ink2, 'surface-overlay': BRAND.ink2 },
         }),
     });
@@ -45,7 +52,14 @@ export function registerThemes(): void {
             base: 'light',
             accent: BRAND.teal,
             radius: 'md',
-            colors: { background: '#FFFFFF', grid: '#EDF3F2', border: '#D3E0DD', up: BRAND.green, down: '#E5484D', accent: BRAND.teal },
+            colors: {
+        background: '#E0E3EB',
+        grid: 'rgba(0, 0, 0, 0.06)',
+        border: '#000000',
+        up: '#84B88A',
+        down: '#000000',
+        accent: '#84B88A',
+      },
             tokens: { font: BRAND_FONT, 'accent-bright': '#03857A', 'fg-on-fill': '#FFFFFF' },
         }),
     });
