@@ -40,9 +40,10 @@ export default defineConfig({
     __PINETS_VERSION__: JSON.stringify('0.13.1'),
     __VELA_VERSION__: JSON.stringify('0.11.3'),
     __VELA_PINETS_VERSION__: JSON.stringify('0.3.6'),
+    __MONACO_VERSION__: JSON.stringify('0.58.0'),
   },
 
-  base: '/Tradingspot/',
+    base: '/Tradingspot/',
   plugins: [velaPinetsWorker(), macroData(), extraFeeds()],
   build: {
     target: 'es2022',
