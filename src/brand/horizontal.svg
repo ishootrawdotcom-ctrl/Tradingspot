@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 32" fill="currentColor" aria-label="Tradingspot">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 32" fill="currentColor" aria-label="Tradingspot by TPFX">
   <path fill-rule="evenodd" d="M16 2a14 14 0 1 0 0 28 14 14 0 1 0 0-28Zm0 3.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 1 1 0-21Z"/>
   <path d="M10.2 17.5h2.6v5h-2.6zM14.7 10.5h2.6v12h-2.6zM19.2 14h2.6v8.5h-2.6z"/>
   <text x="38" y="23" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="22" font-weight="700" letter-spacing="-0.4">Tradingspot</text>
+  <text x="172" y="23" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="600" opacity="0.82">by TPFX</text>
 </svg>

@@ -1,3 +1,4 @@
+import { t } from './i18n';
 // Small DOM + dialog helpers shared by the app's panels (built on Vela's UI kit Dialog).
 import { Dialog } from '@luxalgo/vela/ui';
 import { iconMarkup } from '@luxalgo/vela/ui';
@@ -63,7 +64,7 @@ export function confirmDialog(host: HTMLElement, title: string, message: string,
             dlg.hide();
         };
         const body = h('div.oc-dialog-text', { text: message });
-        const cancel = h('button.oc-btn', { type: 'button', text: 'Cancelar' });
+        const cancel = h('button.oc-btn', { type: 'button', text: t("Cancel", "Cancelar") });
         const ok = h(danger ? 'button.oc-btn.oc-btn-danger' : 'button.oc-btn.oc-btn-primary', { type: 'button', text: okLabel, 'data-testid': 'confirm-ok' });
         const footer = h('div.oc-dialog-actions', {}, cancel, ok);
         const dlg = openDialog(host, title, body, footer, () => finish(false));
@@ -83,7 +84,7 @@ export function promptDialog(host: HTMLElement, title: string, label: string, va
         };
         const input = h('input.oc-input', { type: 'text', value, 'aria-label': label, 'data-testid': 'prompt-input' });
         const body = h('label.oc-field', {}, h('span', { text: label }), input);
-        const cancel = h('button.oc-btn', { type: 'button', text: 'Cancelar' });
+        const cancel = h('button.oc-btn', { type: 'button', text: t("Cancel", "Cancelar") });
         const ok = h('button.oc-btn.oc-btn-primary', { type: 'button', text: 'Aceptar', 'data-testid': 'prompt-ok' });
         const footer = h('div.oc-dialog-actions', {}, cancel, ok);
         const dlg = openDialog(host, title, body, footer, () => finish(null));
@@ -109,7 +110,7 @@ export function pickDialog<T>(host: HTMLElement, title: string, items: T[], rend
             resolve(v);
             dlg.hide();
         };
-        const search = h('input.oc-input', { type: 'search', placeholder: 'Buscar…', 'aria-label': 'Buscar' });
+        const search = h('input.oc-input', { type: 'search', placeholder: 'Buscar…', 'aria-label': t("Search", "Buscar") });
         const list = h('div.oc-pick-list');
         const paint = (): void => {
             const q = search.value.trim().toLowerCase();
@@ -126,7 +127,7 @@ export function pickDialog<T>(host: HTMLElement, title: string, items: T[], rend
         search.addEventListener('input', paint);
         paint();
         const body = h('div.oc-pick', {}, search, list);
-        const cancel = h('button.oc-btn', { type: 'button', text: 'Cerrar' });
+        const cancel = h('button.oc-btn', { type: 'button', text: t("Close", "Cerrar") });
         const dlg = openDialog(host, title, body, h('div.oc-dialog-actions', {}, cancel), () => finish(null));
         cancel.onclick = () => finish(null);
         setTimeout(() => search.focus(), 50);

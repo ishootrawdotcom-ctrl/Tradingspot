@@ -1,3 +1,4 @@
+import { tr } from '../app/i18n';
 // Watchlist side panel: lists, favorites, sorting, live price and 24 h change, click to chart.
 import { registerSidePanel, type WidgetContext } from '@luxalgo/vela/plugin';
 import { btn, confirmDialog, h, icon, promptDialog } from '../app/ui';
@@ -53,7 +54,7 @@ export function registerWatchlistPanel(): void {
 
     registerSidePanel({
         id: 'oc.watchlist',
-        title: 'Lista de seguimiento',
+        title: tr("Watchlist", "Lista de seguimiento"),
         icon: 'oc-watchlist',
         order: 10,
         width: 320,
@@ -69,7 +70,7 @@ export function registerWatchlistPanel(): void {
             const addInput = h('input.oc-input', { type: 'search', placeholder: 'Agregar símbolo (BTC, ETH, GOLD…)', 'aria-label': 'Agregar símbolo', 'data-testid': 'watch-add' });
             const suggest = h('div.oc-suggest', { role: 'listbox' });
             const sortSel = h('select.oc-select', { 'aria-label': 'Ordenar' });
-            for (const [v, t] of [['manual', 'Orden manual'], ['name', 'Nombre'], ['change', '% cambio'], ['price', 'Precio']] as const) sortSel.append(h('option', { value: v, text: t }));
+            for (const [v, t] of [['manual', tr("Manual order", "Orden manual")], ['name', tr("Name", "Nombre")], ['change', tr("% change", "% cambio")], ['price', tr("Price", "Precio")]] as const) sortSel.append(h('option', { value: v, text: t }));
             sortSel.addEventListener('change', () => store.setSort(sortSel.value as store.SortMode));
 
             const tools = h(
@@ -85,12 +86,12 @@ export function registerWatchlistPanel(): void {
                         if (name) store.createList(name);
                     } }),
                     btn('Renombrar lista', { icon: 'oc-edit', onClick: async () => {
-                        const name = await promptDialog(ctx.host, 'Renombrar lista', 'Nombre', store.activeList().name);
+                        const name = await promptDialog(ctx.host, 'Renombrar lista', tr("Name", "Nombre"), store.activeList().name);
                         if (name) store.renameList(store.activeList().id, name);
                     } }),
                     btn('Eliminar lista', { icon: 'oc-trash', onClick: async () => {
                         if (store.lists().length <= 1) return ctx.toast('Debe quedar al menos una lista', 'info');
-                        if (await confirmDialog(ctx.host, 'Eliminar lista', `¿Eliminar la lista «${store.activeList().name}»?`, 'Eliminar', true)) store.deleteList(store.activeList().id);
+                        if (await confirmDialog(ctx.host, 'Eliminar lista', `¿Eliminar la lista «${store.activeList().name}»?`, tr("Delete", "Eliminar"), true)) store.deleteList(store.activeList().id);
                     } }),
                 ),
             );

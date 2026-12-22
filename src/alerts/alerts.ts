@@ -1,3 +1,4 @@
+import { t } from '../app/i18n';
 // Price alerts (crossing / above / below a level) evaluated locally on the live quotes, with
 // desktop notifications, a sound and an in-app log; indicator alerts (alertcondition/alert)
 // raised by the chart's scripts are forwarded to the same notifications. Alerts only run while
@@ -221,7 +222,7 @@ export function registerAlerts(): void {
             const logEl = h('div.oc-alert-log');
             const info = h('div.oc-note', {}, icon('oc-alert'), h('span', { text: 'Las alertas se evalúan en este navegador: solo funcionan mientras Tradingspot esté abierto. También puedes crear una alerta con clic derecho sobre el gráfico.' }));
             const indRow = h('label.oc-check', {}, indToggle, h('span', { text: 'Notificar también las alertas de los indicadores (alertcondition / alert)' }));
-            body.append(form, info, h('h4.oc-sub', { text: 'Alertas' }), list, indRow, h('h4.oc-sub', { text: 'Historial' }), logEl, h('div.oc-row', {}, permBtn));
+            body.append(form, info, h('h4.oc-sub', { text: t("Alerts", "Alertas") }), list, indRow, h('h4.oc-sub', { text: 'Historial' }), logEl, h('div.oc-row', {}, permBtn));
 
             function paint(): void {
                 permBtn.style.display = 'Notification' in window && Notification.permission !== 'granted' ? '' : 'none';

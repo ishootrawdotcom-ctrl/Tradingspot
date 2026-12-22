@@ -1,3 +1,4 @@
+import { t } from './i18n';
 // Connection status in the topbar: provider of the active chart and whether its data is live,
 // delayed (no update for a while) or offline. Also feeds the chart's live price to the quote
 // feed (alerts on the charted symbol) and turns data errors into readable messages.
@@ -96,7 +97,7 @@ export function registerStatus(): void {
                 let text: string;
                 if (!navigator.onLine || m.offline) {
                     level = 'offline';
-                    text = 'Sin conexión';
+                    text = t("Offline", "Sin conexión");
                 } else if (loading && !lastBar) {
                     level = 'connecting';
                     text = 'Conectando…';
@@ -106,10 +107,10 @@ export function registerStatus(): void {
                     return;
                 } else if (lastBar && Date.now() - lastBar > STALE_MS) {
                     level = 'delayed';
-                    text = 'Retrasado';
+                    text = t("Delayed", "Retrasado");
                 } else {
                     level = 'live';
-                    text = 'En vivo';
+                    text = t("Live", "En vivo");
                 }
                 const ago = lastBar ? `${Math.round((Date.now() - lastBar) / 1000)} s` : '—';
                 render(el, level, `${provider} · ${text}`, `Proveedor: ${provider}\nSímbolo: ${m.symbol ?? '—'}\nÚltima actualización: hace ${ago}\nDatos en tiempo real vía API pública (sin claves).`);

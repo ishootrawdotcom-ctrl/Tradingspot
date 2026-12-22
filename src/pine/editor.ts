@@ -1,3 +1,4 @@
+import { getLang, tr } from '../app/i18n';
 // The script editor: Monaco in a strip docked under the charts (WidgetContext.dockStrip),
 // with the two execution modes (Pine Script / PineTS JavaScript), library actions, the
 // «Adaptar con IA» prompt and a console that shows the engine's real errors.
@@ -37,7 +38,7 @@ type LogKind = 'info' | 'ok' | 'warn' | 'error';
 
 let monacoReady: Promise<typeof Monaco> | null = null;
 function loadMonaco(): Promise<typeof Monaco> {
-    monacoReady ??= import('./monaco-setup').then((m) => m.setupMonaco());
+    monacoReady ??= (getLang() === 'es' ? import('./monaco-setup') : import('./monaco-setup-en')).then((m) => m.setupMonaco());
     return monacoReady;
 }
 
@@ -521,7 +522,7 @@ class PineEditor {
         if (this.doc.libId && lib.getScript(this.doc.libId)) {
             lib.updateScript(this.doc.libId, { source, language: this.doc.language, name: this.doc.name });
         } else {
-            const name = await promptDialog(this.ctx.host, 'Guardar en «Mis indicadores»', 'Nombre', this.doc.name === 'Mi indicador' ? parseMeta(source).title : this.doc.name);
+            const name = await promptDialog(this.ctx.host, 'Guardar en «Mis indicadores»', tr("Name", "Nombre"), this.doc.name === 'Mi indicador' ? parseMeta(source).title : this.doc.name);
             if (!name) return;
             const s = lib.createScript({ name, source, language: this.doc.language, category: parseMeta(source).kind === 'strategy' ? 'Estrategias' : 'Otros' });
             this.doc.libId = s.id;
@@ -543,7 +544,7 @@ class PineEditor {
     }
 
     async rename(): Promise<void> {
-        const name = await promptDialog(this.ctx.host, 'Renombrar script', 'Nombre', this.doc.name);
+        const name = await promptDialog(this.ctx.host, 'Renombrar script', tr("Name", "Nombre"), this.doc.name);
         if (!name) return;
         this.doc.name = name;
         if (this.doc.libId) lib.updateScript(this.doc.libId, { name });
@@ -604,7 +605,7 @@ export function registerEditor(): void {
         target: 'topbar',
         align: 'left',
         icon: 'oc-code',
-        label: 'Editor Pine',
+        label: tr("Pine Editor", "Editor Pine"),
         run: () => current?.toggle(),
     });
     registerLegendAction({

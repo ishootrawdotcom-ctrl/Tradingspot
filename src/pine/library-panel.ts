@@ -1,3 +1,4 @@
+import { t } from '../app/i18n';
 // Side panel «Mis indicadores»: search, categories, favorites, and per-script actions.
 import { registerSidePanel, type WidgetContext } from '@luxalgo/vela/plugin';
 import { Dialog } from '@luxalgo/vela/ui';
@@ -34,8 +35,8 @@ function editDetails(ctx: WidgetContext, s: lib.LibraryScript): void {
     const cat = h('select.oc-select');
     for (const c of lib.CATEGORIES) cat.append(h('option', { value: c, text: c, selected: c === s.category }));
     const body = h('div.oc-form', {}, h('label.oc-field', {}, h('span', { text: 'Nombre' }), name), h('label.oc-field', {}, h('span', { text: 'Descripción' }), desc), h('label.oc-field', {}, h('span', { text: 'Categoría' }), cat));
-    const ok = h('button.oc-btn.oc-btn-primary', { type: 'button', text: 'Guardar' });
-    const cancel = h('button.oc-btn', { type: 'button', text: 'Cancelar' });
+    const ok = h('button.oc-btn.oc-btn-primary', { type: 'button', text: t("Save", "Guardar") });
+    const cancel = h('button.oc-btn', { type: 'button', text: t("Cancel", "Cancelar") });
     const dlg: Dialog = new Dialog({ title: 'Datos del script', content: body, footer: h('div.oc-dialog-actions', {}, cancel, ok), host: ctx.host, onOpenChange: (o) => !o && setTimeout(() => dlg.destroy(), 300) });
     cancel.onclick = () => dlg.hide();
     ok.onclick = () => {
@@ -48,7 +49,7 @@ function editDetails(ctx: WidgetContext, s: lib.LibraryScript): void {
 export function registerLibraryPanel(): void {
     registerSidePanel({
         id: 'oc.library',
-        title: 'Mis indicadores',
+        title: t("My Indicators", "Mis indicadores"),
         icon: 'oc-library',
         order: 30,
         width: 340,
@@ -87,8 +88,8 @@ export function registerLibraryPanel(): void {
                     {},
                     btn('Nuevo indicador Pine', { icon: 'oc-plus', text: 'Pine', onClick: () => void editor()?.newDoc('pine') }),
                     btn('Nuevo indicador PineTS (JavaScript)', { icon: 'oc-plus', text: 'JS', onClick: () => void editor()?.newDoc('pinets-js') }),
-                    btn('Importar archivos .pine / .js / .json', { text: 'Importar', onClick: () => void importFiles() }),
-                    btn('Exportar toda la biblioteca (.json)', { text: 'Exportar', onClick: () => downloadText(`mis-indicadores-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ app: 'tradingspot', kind: 'library', scripts: lib.exportLibrary() }, null, 2), 'application/json') }),
+                    btn('Importar archivos .pine / .js / .json', { text: t("Import", "Importar"), onClick: () => void importFiles() }),
+                    btn('Exportar toda la biblioteca (.json)', { text: t("Export", "Exportar"), onClick: () => downloadText(`mis-indicadores-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ app: 'tradingspot', kind: 'library', scripts: lib.exportLibrary() }, null, 2), 'application/json') }),
                     btn('Volver a agregar los ejemplos que falten', { text: 'Ejemplos', onClick: () => {
                         const n = lib.seedExamples();
                         ctx.toast(n ? `${n} ejemplos restaurados` : 'Ya están todos los ejemplos', 'info');
@@ -147,13 +148,13 @@ export function registerLibraryPanel(): void {
                         h(
                             'div.oc-lib-actions',
                             {},
-                            btn('Agregar al gráfico', { icon: 'oc-plus', text: 'Agregar', cls: 'oc-btn-primary', testid: 'lib-add', onClick: () => void addLibraryScript(ctx, s.id) }),
+                            btn(t("Add to chart", "Agregar al gráfico"), { icon: 'oc-plus', text: 'Agregar', cls: 'oc-btn-primary', testid: 'lib-add', onClick: () => void addLibraryScript(ctx, s.id) }),
                             btn('Abrir en el editor', { icon: 'oc-code', text: 'Editar', testid: 'lib-edit', onClick: () => void editor()?.openLibraryScript(s.id) }),
                             btn('Nombre, descripción y categoría', { text: 'Datos', onClick: () => editDetails(ctx, s) }),
-                            btn('Duplicar', { text: 'Duplicar', onClick: () => lib.duplicateScript(s.id) }),
-                            btn('Exportar a archivo', { text: 'Exportar', onClick: () => downloadText(lib.safeFileName(s.name) + lib.fileExtension(s.language), s.source) }),
+                            btn(t("Duplicate", "Duplicar"), { text: t("Duplicate", "Duplicar"), onClick: () => lib.duplicateScript(s.id) }),
+                            btn('Exportar a archivo', { text: t("Export", "Exportar"), onClick: () => downloadText(lib.safeFileName(s.name) + lib.fileExtension(s.language), s.source) }),
                             btn('Eliminar de la biblioteca', { icon: 'oc-trash', cls: 'oc-btn-danger-ghost', onClick: async () => {
-                                if (await confirmDialog(ctx.host, 'Eliminar script', `¿Eliminar «${s.name}» de «Mis indicadores»? Los indicadores ya agregados al gráfico no se quitan.`, 'Eliminar', true)) lib.deleteScript(s.id);
+                                if (await confirmDialog(ctx.host, 'Eliminar script', `¿Eliminar «${s.name}» de «Mis indicadores»? Los indicadores ya agregados al gráfico no se quitan.`, t("Delete", "Eliminar"), true)) lib.deleteScript(s.id);
                             } }),
                         ),
                         h('div.oc-lib-lang', { text: LANGUAGE_LABEL[s.language] }),

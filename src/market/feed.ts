@@ -281,6 +281,37 @@ const binanceFutures = new BinanceSource('binance-futures', ['wss://fstream.bina
 const coinbase = new CoinbaseSource('coinbase', ['wss://ws-feed.exchange.coinbase.com']);
 const hyperliquid = new HyperliquidSource();
 
+class KrakenFeed {
+  private pairs: Array<[string, string]> = [];
+  private timer: number | undefined;
+  setSymbols(next: Array<[string, string]>): void {
+    this.pairs = next;
+    if (!next.length) {
+      if (this.timer) { window.clearInterval(this.timer); this.timer = undefined; }
+      return;
+    }
+    this.tick();
+    if (!this.timer) this.timer = window.setInterval(() => this.tick(), 6000);
+  }
+  private tick(): void {
+    if (!this.pairs.length) return;
+    const keys = this.pairs.map(([k]) => k).join(',');
+    fetch('/api/kraken/quotes?pairs=' + encodeURIComponent(keys))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const list = data?.quotes;
+        if (!Array.isArray(list)) return;
+        const byKey = new Map(this.pairs);
+        for (const q of list) {
+          const sym = byKey.get(q.pair);
+          if (sym && typeof q.price === 'number') publish(sym, q.price, q.changePct ?? null);
+        }
+      })
+      .catch(() => undefined);
+  }
+}
+const krakenFeed = new KrakenFeed();
+
 const demands = new Map<string, Set<string>>(); // consumer → symbols
 
 /** Declare which symbols a consumer (watchlist, alerts…) needs; the union is streamed. */
@@ -292,8 +323,11 @@ export function demand(consumer: string, symbols: Iterable<string>): void {
     const bf: Array<[string, string]> = [];
     const cb: Array<[string, string]> = [];
     const hl: Array<[string, string, string]> = [];
+  const kr: Array<[string, string]> = [];
     for (const sym of all) {
-        const p = parseSymbol(sym);
+        const km = /^KRAKEN:(.+)$/i.exec(sym.trim());
+    if (km) { kr.push([km[1]!.toUpperCase(), sym]); continue; }
+    const p = parseSymbol(sym);
         if (!p) continue;
         if (p.source === 'binance') b.push([p.key, sym]);
         else if (p.source === 'binance-futures') bf.push([p.key, sym]);
@@ -304,6 +338,7 @@ export function demand(consumer: string, symbols: Iterable<string>): void {
     binanceFutures.setSymbols(bf);
     coinbase.setSymbols(cb);
     hyperliquid.setSymbols(hl);
+  krakenFeed.setSymbols(kr);
 }
 
 /** Feed a quote from the chart's own live bars (the chart symbol is always fresh). */

@@ -1,3 +1,4 @@
+import { t } from '../app/i18n';
 // Watchlists: several named lists of symbols, starred favorites and the sort order.
 import { Emitter, load, save, uid } from '../app/storage';
 import { normalizeSymbol } from '../market/feed';
@@ -23,10 +24,10 @@ const CRYPTO = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT', 'HYPEUSDT
 export const TRADITIONAL: Array<{ symbol: string; label: string }> = [
     { symbol: 'HYPERLIQUID:xyz:SP500', label: 'S&P 500' },
     { symbol: 'HYPERLIQUID:xyz:XYZ100', label: 'Nasdaq 100' },
-    { symbol: 'HYPERLIQUID:xyz:DXY', label: 'Índice dólar (DXY)' },
-    { symbol: 'HYPERLIQUID:xyz:GOLD', label: 'Oro' },
-    { symbol: 'HYPERLIQUID:xyz:SILVER', label: 'Plata' },
-    { symbol: 'HYPERLIQUID:xyz:CL', label: 'Petróleo WTI' },
+    { symbol: 'HYPERLIQUID:xyz:DXY', label: t("US Dollar Index (DXY)", "Índice dólar (DXY)") },
+    { symbol: 'HYPERLIQUID:xyz:GOLD', label: t("Gold", "Oro") },
+    { symbol: 'HYPERLIQUID:xyz:SILVER', label: t("Silver", "Plata") },
+    { symbol: 'HYPERLIQUID:xyz:CL', label: t("WTI Crude Oil", "Petróleo WTI") },
     { symbol: 'HYPERLIQUID:xyz:EUR', label: 'EUR/USD' },
     { symbol: 'HYPERLIQUID:xyz:AAPL', label: 'Apple' },
     { symbol: 'HYPERLIQUID:xyz:NVDA', label: 'NVIDIA' },
@@ -36,9 +37,10 @@ export const TRADITIONAL: Array<{ symbol: string; label: string }> = [
 
 const DEFAULTS = (): State => ({
     lists: [
-        { id: 'crypto', name: 'Cripto principal', symbols: CRYPTO },
-        { id: 'perps', name: 'Perpetuos', symbols: ['BINANCE:BTCUSDT.P', 'BINANCE:ETHUSDT.P', 'BINANCE:SOLUSDT.P', 'HYPERLIQUID:BTC', 'HYPERLIQUID:ETH', 'HYPERLIQUID:HYPE', 'COINBASE:BTC-USD', 'COINBASE:ETH-USD'] },
-        { id: 'tradfi', name: 'Mercados tradicionales (HIP-3)', symbols: TRADITIONAL.map((t) => t.symbol) },
+        { id: 'crypto', name: t("Crypto Majors", "Cripto principal"), symbols: CRYPTO },
+        { id: 'perps', name: t("Perpetuals", "Perpetuos"), symbols: ['BINANCE:BTCUSDT.P', 'BINANCE:ETHUSDT.P', 'BINANCE:SOLUSDT.P', 'HYPERLIQUID:BTC', 'HYPERLIQUID:ETH', 'HYPERLIQUID:HYPE', 'COINBASE:BTC-USD', 'COINBASE:ETH-USD'] },
+      { id: 'forex', name: 'Forex (Spot Live)', symbols: ['KRAKEN:EURUSD', 'KRAKEN:GBPUSD', 'KRAKEN:USDJPY', 'KRAKEN:USDCHF', 'KRAKEN:AUDUSD', 'KRAKEN:USDCAD', 'KRAKEN:EURGBP', 'KRAKEN:EURJPY', 'KRAKEN:AUDJPY', 'KRAKEN:EURAUD', 'KRAKEN:EURCAD', 'KRAKEN:EURCHF', 'KRAKEN:PAXGUSD'] },
+      { id: 'tradfi', name: t("Traditional Markets (HIP-3)", "Mercados tradicionales (HIP-3)"), symbols: TRADITIONAL.map((t) => t.symbol) },
     ],
     activeId: 'crypto',
     favorites: ['BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT'],
@@ -52,6 +54,12 @@ function get(): State {
     if (!state) {
         const s = load<State | null>('watchlists', null);
         state = s && Array.isArray(s.lists) && s.lists.length ? s : DEFAULTS();
+    state.lists = state.lists.filter((l) => l.id !== 'futures' && !l.symbols.some((x) => x.startsWith('YAHOO:')));
+    const defMap = new Map(DEFAULTS().lists.map((d) => [d.id, d.name]));
+    for (const l of state.lists) { const nm = defMap.get(l.id); if (nm) l.name = nm; }
+    for (const d of DEFAULTS().lists) {
+      if (!state.lists.some((l) => l.id === d.id)) state.lists.push(d);
+    }
         state.favorites ??= [];
         state.sort ??= 'manual';
         if (!state.lists.some((l) => l.id === state!.activeId)) state.activeId = state.lists[0]!.id;

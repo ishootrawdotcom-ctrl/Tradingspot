@@ -1,3 +1,4 @@
+import { getLang } from './app/i18n';
 import { bootNotice } from './app/boot';
 import { VelaWorkspace } from '@luxalgo/vela/workspace';
 import { BinanceProvider } from '@luxalgo/vela/providers/binance';
@@ -6,6 +7,7 @@ import { HyperliquidProvider } from '@luxalgo/vela/providers/hyperliquid';
 import { withThreeDay } from './market/three-day';
 import { withFuturesStream } from './market/binance-futures';
 import { MacroProvider } from './market/macro';
+import { KrakenProvider } from './market/kraken';
 import { APP_FORMATTERS } from './app/number-format';
 import { registerHistoryAutoload } from './market/history';
 import { registerLocale } from '@luxalgo/vela/plugin';
@@ -60,7 +62,7 @@ const ws = new VelaWorkspace('#app', {
     bars: 3000,
     live: true,
     theme: THEME_IDS[mode],
-    locale: 'es',
+    locale: getLang(),
     // Huge values (e.g. a global M2 sum) read compact on the fixed-width price axis.
     formatters: APP_FORMATTERS,
     autofocus: true,
@@ -73,6 +75,7 @@ const ws = new VelaWorkspace('#app', {
         economics: () => new MacroProvider('economics'),
         fx: () => new MacroProvider('fx'),
         fx_idc: () => new MacroProvider('fx_idc'),
+    kraken: () => new KrakenProvider(),
     },
     // Both modes use the official, unmodified PineWorkerEngine; its worker is started inside
     // a sandboxed iframe (src/pine/sandbox.ts). One unit per language, so stopping a stuck
@@ -85,7 +88,7 @@ const ws = new VelaWorkspace('#app', {
     timeframes: ['1', '3', '5', '15', '30', '60', '120', '240', '360', '480', '720', 'D', '3D', 'W', 'M'],
     topbar: {
         left: ['oc.brand', 'symbol', 'compare', 'timeframes', 'style', 'indicators', 'oc.editor', 'oc.replay', 'layout', 'undo-redo'],
-        right: ['oc.status', 'actions', 'alerts', 'oc.theme', 'oc.backup', 'screenshot', 'fullscreen'],
+        right: ['oc.status', 'actions', 'alerts', 'ts.lang', 'oc.theme', 'oc.backup', 'screenshot', 'fullscreen'],
     },
     sidebar: { top: ['oc.watchlist', 'oc.alerts', 'oc.library', 'oc.tester', '|', 'objects', 'dataWindow'] },
     persist: WORKSPACE_KEY,

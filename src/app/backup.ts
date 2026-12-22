@@ -1,3 +1,4 @@
+import { t } from './i18n';
 // Full JSON backup: the chart workspace document (layouts, charts, drawings, indicators and
 // their parameters, scripts on the charts) plus every app store (library, watchlists, alerts,
 // preferences). JavaScript-mode consents are never exported nor imported: a backup can't make
@@ -45,11 +46,11 @@ export function exportBackup(): void {
     downloadText(`tradingspot-backup-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.json`, JSON.stringify(buildBackup(), null, 2), 'application/json');
 }
 
-/** Checks that `raw` is an Tradingspot backup. Returns an error message or null. */
+/** Checks that `raw` is an Tradingspot by TPFX backup. Returns an error message or null. */
 export function validateBackup(raw: unknown): string | null {
     const b = raw as Partial<BackupFile> | null;
     if (!b || b.app !== 'tradingspot' || b.kind !== 'backup' || typeof b.data !== 'object' || b.data === null) {
-        return 'El archivo no es una copia de seguridad de Tradingspot.';
+        return 'El archivo no es una copia de seguridad de Tradingspot by TPFX.';
     }
     if (b.workspace !== null && (typeof b.workspace !== 'object' || !Array.isArray((b.workspace as { charts?: unknown }).charts))) {
         return 'La copia de seguridad no contiene un estado de gráficos válido.';
@@ -142,7 +143,7 @@ function backupMenu(ctx: WidgetContext): void {
         h('p.oc-muted', { text: 'Por seguridad, la copia no incluye los permisos de ejecución de código JavaScript: se vuelven a pedir.' }),
         resetBtn,
     );
-    const dlg: Dialog = new Dialog({ title: 'Copia de seguridad', content: body, host: ctx.host, closeOnBackdrop: true, onOpenChange: (o) => !o && setTimeout(() => dlg.destroy(), 300) });
+    const dlg: Dialog = new Dialog({ title: t("Backup", "Copia de seguridad"), content: body, host: ctx.host, closeOnBackdrop: true, onOpenChange: (o) => !o && setTimeout(() => dlg.destroy(), 300) });
     exportBtn.onclick = () => {
         exportBackup();
         ctx.toast('Copia de seguridad exportada', 'success');

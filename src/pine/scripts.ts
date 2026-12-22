@@ -1,3 +1,4 @@
+import { t } from '../app/i18n';
 // Scripts on the chart: mode validation, the explicit consent gate of the JavaScript mode,
 // add / update / remove through Vela's public API, and their persistence (Vela's shell does
 // not persist script indicators added by a plugin, so the app stores them in the shell's
@@ -142,7 +143,7 @@ export function dataWarning(source: string): string | null {
             ? ' Los mercados HIP-3 (HYPERLIQUID:xyz:…) se pueden abrir en el gráfico, pero no pedir con request.security.'
             : '';
         parts.push(
-            `Este script pide datos que Tradingspot no tiene: ${list}. Aquí hay datos de Binance, Coinbase y Hyperliquid, ` +
+            `Este script pide datos que Tradingspot by TPFX no tiene: ${list}. Aquí hay datos de Binance, Coinbase y Hyperliquid, ` +
                 `el M2 de ${M2_SERIES.length} economías (ECONOMICS:) y tipos de cambio diarios (FX:, FX_IDC:), ` +
                 `así que esas series quedan vacías y lo que dependa de ellas no se dibuja (no es un problema de escala). ` +
                 `Si el mismo par cotiza en Binance (por ejemplo BYBIT:BTCUSDT), se usan los datos de Binance.${hip3}`,
@@ -221,7 +222,7 @@ export async function ensureConsent(host: HTMLElement, source: string, title: st
         footer.className = 'oc-dialog-actions';
         const cancel = document.createElement('button');
         cancel.className = 'oc-btn';
-        cancel.textContent = 'Cancelar';
+        cancel.textContent = t("Cancel", "Cancelar");
         const ok = document.createElement('button');
         ok.className = 'oc-btn oc-btn-danger';
         ok.textContent = 'Entiendo el riesgo, ejecutar';

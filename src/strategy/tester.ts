@@ -1,3 +1,4 @@
+import { t } from '../app/i18n';
 // Strategy Tester panel. Every number comes from the engine (PineTS strategy runtime via
 // vela-pinets: `ScriptRun.strategy` and `run.trades()`); nothing is re-simulated here. The
 // equity curve is the running sum of the engine's closed-trade P&L.
@@ -83,7 +84,7 @@ function propEditor(handle: IndicatorHandle): HTMLElement | null {
 export function registerStrategyTester(): void {
     registerSidePanel({
         id: 'oc.tester',
-        title: 'Probador de estrategias',
+        title: t("Strategy Tester", "Probador de estrategias"),
         icon: 'oc-tester',
         order: 40,
         width: 380,
