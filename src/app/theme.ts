@@ -29,18 +29,18 @@ export const BRAND_FONT = "'Montserrat Variable', Montserrat, 'Segoe UI', system
 export function registerThemes(): void {
     registerTheme({
         id: THEME_IDS.dark,
-        label: t("Tradingspot by TPFX Dark", "Tradingspot by TPFX oscuro"),
-        theme: createTheme({
-            base: 'dark',
-            accent: BRAND.green,
-            radius: 'md',
-            colors: {
-        background: '#E0E3EB',
-        grid: 'rgba(0, 0, 0, 0.06)',
-        border: '#000000',
-        up: '#84B88A',
-        down: '#000000',
-        accent: '#84B88A',
+    label: t("Tradingspot by TPFX Dark", "Tradingspot by TPFX oscuro"),
+    theme: createTheme({
+      base: 'dark',
+      accent: BRAND.green,
+      radius: 'md',
+      colors: {
+        background: BRAND.ink,
+        grid: '#0B1F1C',
+        border: '#123430',
+        up: BRAND.green,
+        down: '#EF5350',
+        accent: BRAND.green,
       },
             tokens: { font: BRAND_FONT, 'accent-bright': '#2EB5A3', 'fg-on-fill': '#FFFFFF', 'surface-elev': BRAND.ink2, 'surface-overlay': BRAND.ink2 },
         }),

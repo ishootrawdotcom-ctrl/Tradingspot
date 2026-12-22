@@ -1,7 +1,6 @@
 import { showAuthModal, getCurrentUser } from './app/auth';
 import { getLang } from './app/i18n';
-import { bootNotice, applyDefaultCandlePalette } from './app/boot';
-applyDefaultCandlePalette();
+import { bootNotice } from './app/boot';
 import { VelaWorkspace } from '@luxalgo/vela/workspace';
 import { BinanceProvider } from '@luxalgo/vela/providers/binance';
 import { CoinbaseProvider } from '@luxalgo/vela/providers/coinbase';
