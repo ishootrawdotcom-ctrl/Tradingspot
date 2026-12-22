@@ -1117,3 +1117,80 @@ html[data-oc-theme='light'] .vela-widget-topbar [data-action-id='oc.brand'] {
   .ts-m-auth { background: #51dfc5; color: #0b0e14; border: none; border-radius: 6px; height: 30px; padding: 0 10px; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
   .ts-m-av { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
 }
+
+/* ==========================================================
+   TRADINGSPOT MOBILE APP SUITE — NATIVE TRADINGVIEW FEEL
+   ========================================================== */
+@media (max-width: 768px) {
+  /* Prevent zoom and bounce */
+  html, body {
+    position: fixed; inset: 0; overflow: hidden !important;
+    background: #0b0e14 !important; font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  /* Main chart container */
+  #app {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 52px !important;
+    width: 100vw !important; height: calc(100dvh - 52px) !important;
+  }
+
+  /* Hide messy desktop topbar on mobile, use custom bottom app bar */
+  .vela-topbar, [class*="topbar"] {
+    display: none !important;
+  }
+
+  /* Custom Native-Style Mobile Bottom Bar */
+  #ts-mobile-bottom-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 52px;
+    background: #131722; border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: space-around;
+    z-index: 99999; padding-bottom: env(safe-area-inset-bottom);
+  }
+  .ts-mb-btn {
+    background: none; border: none; color: #9aa2b5; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-size: 10px; font-weight: 600; gap: 2px;
+    flex: 1; height: 100%; cursor: pointer; transition: color .15s;
+  }
+  .ts-mb-btn.active, .ts-mb-btn:active { color: #51dfc5; }
+  .ts-mb-icon { font-size: 18px; line-height: 1; }
+
+  /* Compact drawing toolbar on left */
+  .vela-drawing-toolbar, [class*="drawing-toolbar"] {
+    width: 32px !important; background: rgba(19, 23, 34, 0.9) !important;
+    border-right: 1px solid rgba(255,255,255,0.06) !important;
+  }
+  .vela-drawing-toolbar button { width: 28px !important; height: 28px !important; }
+
+  /* Full screen drawers for Watchlist / Search */
+  .vela-sidebar-panel, [class*="watchlist-panel"], .oc-watchlist {
+    position: fixed !important; inset: 0 !important; width: 100vw !important;
+    height: 100dvh !important; background: #0b0e14 !important; z-index: 100000 !important;
+  }
+}
+
+/* ==========================================================
+   TRADINGSPOT MOBILE MODAL OVERFLOW & CLOSE FIX
+   ========================================================== */
+@media (max-width: 768px) {
+  /* Make all dialogs/modals fit perfectly inside the mobile screen with scrollable content */
+  .oc-dialog, .ts-auth-card, [class*="dialog"], [class*="modal"] {
+    position: fixed !important;
+    top: 50% !important; left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    max-height: calc(85dvh) !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    z-index: 1000000 !important;
+    border-radius: 14px !important;
+  }
+
+  /* Force close / X button to be prominent and clickable on touch screens */
+  .oc-dialog-close, [class*="close-btn"], button[aria-label="Close"] {
+    width: 36px !important; height: 36px !important;
+    font-size: 18px !important; display: flex !important;
+    align-items: center !important; justify-content: center !important;
+    cursor: pointer !important;
+  }
+}
