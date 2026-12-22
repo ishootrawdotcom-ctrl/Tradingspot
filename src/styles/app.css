@@ -1099,3 +1099,21 @@ html[data-oc-theme='light'] .vela-widget-topbar [data-action-id='oc.brand'] {
 .ts-logout-btn { flex: 1; padding: 9px; border-radius: 8px; border: 1px solid #ef4444; background: rgba(239, 68, 68, 0.12); color: #f87171; font-weight: 600; cursor: pointer; }
 .ts-close-btn { flex: 1; padding: 9px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18); background: transparent; color: #ffffff; font-weight: 600; cursor: pointer; }
 .ts-topbar-avatar { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 4px; border: 1px solid #51dfc5; }
+
+#ts-mobile-bar { display: none; }
+@media (max-width: 768px) {
+  body { display: flex !important; flex-direction: column !important; height: 100dvh !important; margin: 0 !important; overflow: hidden !important; }
+  #app { flex: 1 1 auto !important; height: calc(100dvh - 44px) !important; min-height: 0 !important; }
+  #ts-mobile-bar {
+    display: flex !important; align-items: center; justify-content: space-between;
+    height: 44px; padding: 0 10px; flex-shrink: 0;
+    background: #0d1117; border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: #ffffff; z-index: 9000;
+  }
+  .ts-m-brand { display: flex; align-items: center; gap: 6px; background: none; border: none; color: #fff; font-weight: 700; font-size: 14px; padding: 0; }
+  .ts-m-wolf { height: 22px; width: auto; object-fit: contain; }
+  .ts-m-actions { display: flex; align-items: center; gap: 6px; }
+  .ts-m-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: #fff; border-radius: 6px; height: 30px; padding: 0 8px; font-size: 12px; font-weight: 600; display: flex; align-items: center; }
+  .ts-m-auth { background: #51dfc5; color: #0b0e14; border: none; border-radius: 6px; height: 30px; padding: 0 10px; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+  .ts-m-av { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+}

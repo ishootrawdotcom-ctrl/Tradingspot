@@ -1,7 +1,7 @@
 import { applyPendingCloudRestore, startCloudSync } from './app/firebase';
 applyPendingCloudRestore();
 import { showAuthModal, getCurrentUser } from './app/auth';
-import { getLang } from './app/i18n';
+import { getLang, toggleLang, t } from './app/i18n';
 import { bootNotice } from './app/boot';
 import { VelaWorkspace } from '@luxalgo/vela/workspace';
 import { BinanceProvider } from '@luxalgo/vela/providers/binance';
@@ -22,7 +22,7 @@ import { registerBackup } from './app/backup';
 import { registerAppIcons } from './app/icons';
 import { registerStatus } from './app/status';
 import { WORKSPACE_KEY } from './app/storage';
-import { THEME_IDS, registerThemeActions, registerThemes, themeMode } from './app/theme';
+import { THEME_IDS, registerThemeActions, registerThemes, themeMode, applyThemeMode } from './app/theme';
 import { registerWatermarkLogo } from './app/watermark';
 import { registerAlerts } from './alerts/alerts';
 import { registerIndicatorPicker } from './indicators/picker';
@@ -97,6 +97,53 @@ const ws = new VelaWorkspace('#app', {
     persist: WORKSPACE_KEY,
 });
 setWorkspace(ws);
+startCloudSync();
+showAuthModal();
+
+// Mobile Top Bar (only visible on phones <= 768px)
+if (!document.getElementById('ts-mobile-bar')) {
+  const u = getCurrentUser();
+  const mbar = document.createElement('div');
+  mbar.id = 'ts-mobile-bar';
+  mbar.innerHTML = `
+    <button type="button" id="ts-m-brand" class="ts-m-brand">
+      <img src="./brand/tpfx-wolf.png" alt="TPFX" class="ts-m-wolf">
+      <span>Tradingspot</span>
+    </button>
+    <div class="ts-m-actions">
+      <button type="button" id="ts-m-comm" class="ts-m-btn" title="Community">👥</button>
+      <button type="button" id="ts-m-lang" class="ts-m-btn">${getLang().toUpperCase()}</button>
+      <button type="button" id="ts-m-theme" class="ts-m-btn">${themeMode() === 'dark' ? '☀️' : '🌙'}</button>
+      <button type="button" id="ts-m-auth" class="ts-m-auth">
+        ${u ? `<img src="${u.avatar}" class="ts-m-av"><span>${u.name.split(' ')[0]}</span>` : t('Log In', 'Entrar')}
+      </button>
+    </div>
+  `;
+  document.body.prepend(mbar);
+  mbar.querySelector('#ts-m-brand')?.addEventListener('click', () => {
+    document.querySelector<HTMLButtonElement>('button[aria-label*="Free Community"], button[title*="Free Community"], button[aria-label*="Comunidad"], button[title*="Comunidad"]')?.click();
+  });
+  mbar.querySelector('#ts-m-comm')?.addEventListener('click', () => {
+    for (const b of document.querySelectorAll('button')) {
+      if (b.textContent?.includes('Free Community') || b.textContent?.includes('Comunidad Gratis')) { b.click(); break; }
+    }
+  });
+  mbar.querySelector('#ts-m-lang')?.addEventListener('click', () => toggleLang());
+  mbar.querySelector('#ts-m-theme')?.addEventListener('click', () => {
+    applyThemeMode(themeMode() === 'dark' ? 'light' : 'dark');
+    const btn = mbar.querySelector('#ts-m-theme');
+    if (btn) btn.textContent = themeMode() === 'dark' ? '☀️' : '🌙';
+  });
+  mbar.querySelector('#ts-m-auth')?.addEventListener('click', () => {
+    for (const b of document.querySelectorAll('button')) {
+      if (b !== mbar.querySelector('#ts-m-auth') && (b.textContent?.includes('Log In') || b.textContent?.includes('Entrar') || b.textContent?.includes('Guest') || b.textContent?.includes('Invitado') || (u && b.textContent?.includes(u.name.split(' ')[0]!)))) {
+        b.click();
+        return;
+      }
+    }
+    showAuthModal(true);
+  });
+}
 onRestoreNotice((msg) => ws.toast(msg, 'info', 6000));
 if (bootNotice) ws.toast(bootNotice.message, bootNotice.kind, 6000);
 
