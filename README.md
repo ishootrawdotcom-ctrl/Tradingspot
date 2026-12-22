@@ -1,114 +1,82 @@
-# Tradingspot by TPFX
+Tradingspot by TPFX
+Personal, free charting platform built for personal use and for a YouTube video. It runs 100% on your computer (no accounts, no custom servers, no API keys) and uses public real-time market data and official macro data.
 
-Plataforma de gráficos personal y gratuita, hecha para uso propio y para un video de YouTube.
-Corre 100 % en tu computadora (sin cuentas, sin servidores propios, sin claves de API) y usa datos
-públicos de mercado en tiempo real y datos macro oficiales.
+It is built on open-source projects: Vela (LuxAlgo's charting engine), PineTS (Pine Script execution in JavaScript), and Monaco (the VS Code editor). It is not a TradingView product and is not affiliated with TradingView.
 
-Está construida sobre proyectos de código abierto: **[Vela](https://velacharts.dev)** (motor de
-gráficos de LuxAlgo), **[PineTS](https://github.com/LuxAlgo/PineTS)** (ejecución de Pine Script en
-JavaScript) y **Monaco** (el editor de VS Code). No es un producto de TradingView ni está afiliada a
-TradingView.
+Quick start (Windows)
+Install Node.js LTS from https://nodejs.org (minimum 20.19 or 22.12; tested with Node 24.13.0).
 
-![Tradingspot by TPFX](docs/img/pantalla-principal.png)
+Double-click INICIAR.bat.
 
-## Inicio rápido (Windows)
+The first time installs dependencies (npm install, takes a couple of minutes).
 
-1. Instala **Node.js** en su versión LTS desde <https://nodejs.org> (mínimo 20.19 o 22.12; probado
-   con Node 24.13.0).
-2. Haz doble clic en **`INICIAR.bat`**.
-   - La primera vez instala las dependencias (`npm install`, tarda un par de minutos).
-   - Luego abre el navegador en **<http://localhost:5173>**.
-3. Deja abierta la ventana negra mientras uses la aplicación. Para cerrarla: `Ctrl+C` o cierra la ventana.
+Then it opens your browser to http://localhost:5173.
 
-Desde una terminal, lo mismo es:
+Keep the black terminal window open while using the app. To close it: Ctrl+C or close the window.
 
-```bash
+From a terminal, it is the same as:
+
+Bash
+
+
 npm install
 npm run dev
-# abre http://localhost:5173
-```
+# opens http://localhost:5173
+Everything is saved in the browser, tied to the address. Always open http://localhost:5173 (not 127.0.0.1:5173, which the browser treats as a different site) and use Backup (top bar icon) to move your setup to another machine.
 
-> Todo se guarda en el navegador, asociado a la dirección. Entra siempre por
-> **http://localhost:5173** (no por `127.0.0.1:5173`, que el navegador trata como otro sitio)
-> y usa **Copia de seguridad** (icono de la barra superior) para llevar tu configuración a otro equipo.
+What's included
+Chart: candlesticks, Heikin Ashi, bars, line, area, baseline, and more; linear, logarithmic, and percentage scales; zoom, history scrolling, crosshair, auto-scale, OHLC, volume, candle countdown, symbol comparison, screenshots, fullscreen, and multi-chart with sync.
 
-## Qué incluye
+Timeframes: 1m, 3m, 5m, 15m, 30m, 1h, 2h, 4h, 6h, 8h, 12h, 1D, 3D, 1W, 1M (the 3-day timeframe is built from daily candles and matches Binance's 3-day candles).
 
-- **Gráfico**: velas, Heikin Ashi, barras, línea, área, línea base y más; escala lineal, logarítmica
-  y porcentual; zoom, desplazamiento por el historial, cruz, autoescala, OHLC, volumen, cuenta
-  regresiva de la vela, comparar símbolos, captura de pantalla, pantalla completa y multi-gráfico
-  con sincronización.
-- **Temporalidades**: 1m, 3m, 5m, 15m, 30m, 1h, 2h, 4h, 6h, 8h, 12h, 1D, 3D, 1S, 1M (la de 3 días
-  se arma con velas diarias y coincide con las velas de 3 días de Binance).
-- **Datos en vivo sin claves**: Binance (spot y perpetuos), Coinbase y Hyperliquid (incluye los
-  mercados HIP-3 de oro, plata, petróleo, índices, EUR/USD y acciones). Indicador de conexión
-  (En vivo / Retrasado / Sin conexión) y reconexión automática. Al llegar a la vela más antigua se
-  carga más historial solo (hasta 20 000 velas), y el botón de rango «Todo» muestra todo el
-  historial disponible.
-- **Datos macro oficiales sin claves**: el M2 de 21 economías (`ECONOMICS:USM2`, `ECONOMICS:CNM2`…)
-  y tipos de cambio diarios (`FX:EURUSD`, `FX_IDC:CADUSD`…), con operaciones como
-  `ECONOMICS:EUM2*FX:EURUSD`. Los scripts de **M2 global** de TradingView (por ejemplo, el de
-  MigueFinance) corren sin cambios. Los datos vienen de bancos centrales, el FMI y la OCDE, los
-  descarga el servidor local y quedan guardados; detalle y aproximaciones en
-  [docs/DATOS-MACRO.md](docs/DATOS-MACRO.md).
-- **Herramientas de dibujo** de Vela: líneas, Fibonacci, patrones, mediciones, formas, texto,
-  íconos, posiciones largas/cortas; imán, bloqueo, duplicar, deshacer/rehacer, ocultar, borrar todo.
-- **Indicadores**: los 108 nativos de Vela con buscador por nombre, siglas (RSI, MACD, VWAP…) y
-  categorías, favoritos, parámetros, colores, ocultar/eliminar y varias instancias.
-- **Editor Pine** (Monaco, en español) con resaltado, autocompletado, buscar/reemplazar, consola de
-  errores con línea, importar/exportar `.pine`, y la biblioteca **Mis indicadores** con ejemplos
-  propios. Si un script pide datos que la app no tiene (`TVC:DXY`, `ECONOMICS:USGDP`…), lo avisa al
-  ejecutar; los valores enormes se ven compactos en el eje («123,5 B»).
-- **Dos modos de ejecución**: *Pine Script* (v5/v6 que PineTS soporta) y *PineTS (JavaScript)*,
-  este último aislado y solo con tu permiso.
-- **Adaptar con IA**: si un script no corre, copia al portapapeles un prompt completo (versión de
-  PineTS, error real y código) para pegarlo en ChatGPT o Claude. La app no llama a ninguna IA.
-- **Extras**: lista de seguimiento con precios en vivo, alertas de precio locales, Bar Replay,
-  probador de estrategias (métricas del motor PineTS), tema oscuro/claro y copia de seguridad.
-- **Identidad de Tradingspot by TPFX** (brandbook 2025): logo blanco sobre fondos oscuros (negro en el tema
-  claro), también en la marca de agua del gráfico y en las capturas; paleta verde de la marca,
-  tipografía Montserrat, favicon y pantalla de carga. Los logos están en `public/brand/`.
+Live data without keys: Binance (spot and perpetuals), Coinbase, and Hyperliquid (including HIP-3 markets for gold, silver, oil, indices, EUR/USD, and stocks). Connection indicator (Live / Delayed / Offline) and automatic reconnection. Reaching the oldest candle automatically loads more history (up to 20,000 candles), and the "All" range button shows all available history.
 
-¿Prefieres construir tu propia versión desde cero? Usa el prompt para Claude Code de
-**[PROMPT-CLAUDE-CODE.md](PROMPT-CLAUDE-CODE.md)**.
+Official macro data without keys: M2 for 21 economies (ECONOMICS:USM2, ECONOMICS:CNM2, etc.) and daily exchange rates (FX:EURUSD, FX_IDC:CADUSD, etc.), with expressions like ECONOMICS:EUM2*FX:EURUSD. TradingView Global M2 scripts (for example, MigueFinance's) run without changes. Data comes from central banks, the IMF, and the OECD, is downloaded by the local server, and stays cached; details and approximations in docs/DATOS-MACRO.md.
 
-Detalle completo: [docs/INFORME-FUNCIONALIDADES.md](docs/INFORME-FUNCIONALIDADES.md) ·
-Compatibilidad Pine: [docs/COMPATIBILIDAD-PINE.md](docs/COMPATIBILIDAD-PINE.md) ·
-Datos macro: [docs/DATOS-MACRO.md](docs/DATOS-MACRO.md) ·
-Licencias: [docs/LICENCIAS.md](docs/LICENCIAS.md)
+Drawing tools from Vela: lines, Fibonacci, patterns, measurements, shapes, text, icons, long/short positions; magnet, lock, duplicate, undo/redo, hide, clear all.
 
-## Flujo sugerido para el video
+Indicators: all 108 native Vela indicators with search by name, ticker/acronym (RSI, MACD, VWAP, etc.), and categories, favorites, parameters, colors, hide/remove, and multiple instances.
 
-1. Abrir con `INICIAR.bat` → arranca en **BTC/USDT 4h** con datos en vivo.
-2. Cambiar de temporalidad (4h → 1h → 1D) y de activo desde la **Lista de seguimiento**.
-3. **Indicadores** → buscar y agregar varios (RSI, MACD, Bollinger, EMA, VWAP…).
-4. Dibujar una **línea de tendencia** (grupo *Líneas*) y un **Fibonacci**.
-5. **Editor Pine** → *Abrir* → «Tradingspot by TPFX Demo · Tendencia y señales» → *Ejecutar*.
-6. Pegar un indicador público de TradingView → *Ejecutar*. Si falla, *Adaptar con IA* → pegar el
-   prompt en ChatGPT o Claude → pegar la respuesta → *Ejecutar*.
-7. *Guardar* en **Mis indicadores**.
-8. Cerrar el navegador, volver a abrir <http://localhost:5173>: todo sigue ahí.
+Pine Editor (Monaco, in Spanish) with highlighting, autocomplete, find/replace, error console with line numbers, .pine import/export, and the My indicators library with built-in examples. If a script requests data the app doesn't have (TVC:DXY, ECONOMICS:USGDP, etc.), it warns on run; huge values display compactly on the axis ("123.5 B").
 
-## Pruebas automáticas
+Two execution modes: Pine Script (v5/v6 supported by PineTS) and PineTS (JavaScript), the latter sandboxed and only with your permission.
 
-```bash
-npm run typecheck   # TypeScript estricto
-npm run test:e2e    # Playwright con tu Google Chrome instalado (datos reales de mercado)
-```
+Adapt with AI: if a script fails to run, copies a complete prompt to the clipboard (PineTS version, actual error, and code) to paste into ChatGPT or Claude. The app does not call any AI.
 
-Son 39 pruebas de punta a punta contra datos reales: carga y tiempo real (spot y perpetuos), las 15 temporalidades,
-indicadores, dibujos, editor y ejecución de Pine v5/v6, inputs, `request.security`, errores,
-datos que la app no tiene y valores enormes, M2 global con datos macro oficiales, biblioteca,
-persistencia, copia de seguridad, modo JavaScript aislado, «Adaptar con IA», alertas, estrategias,
-Bar Replay, lista de seguimiento, multi-gráfico, proveedores, temas e historial progresivo. SMA,
-EMA y RSI se comparan con una implementación independiente, y el M2 de EE. UU. con FRED.
+Extras: watchlist with live prices, local price alerts, Bar Replay, strategy tester (PineTS engine metrics), dark/light theme, and backup.
 
-El informe queda en `tests/.report/index.html`. Sin Chrome instalado: `npx playwright install chromium`
-y luego `set PW_CHANNEL=chromium` antes de `npm run test:e2e`.
+Tradingspot by TPFX identity (2025 brandbook): white logo on dark backgrounds (black in light theme), also on the chart watermark and screenshots; brand green palette, Montserrat typography, favicon, and loading screen. Logos are in public/brand/.
 
-## Aviso
+Prefer to build your own version from scratch? Use the Claude Code prompt in PROMPT-CLAUDE-CODE.md.
 
-Herramienta personal y educativa. Las señales de los indicadores de ejemplo son ejemplos de
-programación, no recomendaciones de inversión. Los precios HIP-3 de Hyperliquid son precios de esos
-mercados perpetuos, no cotizaciones oficiales del activo subyacente. Pine Script® es una marca de
-TradingView, Inc.; este proyecto no está afiliado a TradingView.
+Full details: docs/INFORME-FUNCIONALIDADES.md · Pine compatibility: docs/COMPATIBILIDAD-PINE.md · Macro data: docs/DATOS-MACRO.md · Licenses: docs/LICENCIAS.md
+
+Suggested video flow
+Open with INICIAR.bat → starts on BTC/USDT 4h with live data.
+
+Switch timeframes (4h → 1h → 1D) and assets from the Watchlist.
+
+Indicators → search and add several (RSI, MACD, Bollinger, EMA, VWAP, etc.).
+
+Draw a trendline (Lines group) and a Fibonacci tool.
+
+Pine Editor → Open → "Tradingspot by TPFX Demo · Trend and signals" → Run.
+
+Paste a public TradingView indicator → Run. If it fails, Adapt with AI → paste the prompt into ChatGPT or Claude → paste the response → Run.
+
+Save to My indicators.
+
+Close the browser, reopen http://localhost:5173: everything is still there.
+
+Automated tests
+Bash
+
+
+npm run typecheck   # strict TypeScript
+npm run test:e2e    # Playwright with your installed Google Chrome (real market data)
+There are 39 end-to-end tests against real data: loading and real time (spot and perpetuals), all 15 timeframes, indicators, drawings, Pine v5/v6 editor and execution, inputs, request.security, errors, missing data and huge values, Global M2 with official macro data, library, persistence, backup, sandboxed JavaScript mode, "Adapt with AI", alerts, strategies, Bar Replay, watchlist, multi-chart, providers, themes, and progressive history. SMA, EMA, and RSI are compared against an independent implementation, and US M2 against FRED.
+
+The report is saved at tests/.report/index.html. Without Chrome installed: npx playwright install chromium and then set PW_CHANNEL=chromium before npm run test:e2e.
+
+Disclaimer
+Personal and educational tool. Signals from sample indicators are programming examples, not investment advice. Hyperliquid HIP-3 prices are prices from those perpetual markets, not official quotes of the underlying asset. Pine Script® is a trademark of TradingView, Inc.; this project is not affiliated with TradingView.
