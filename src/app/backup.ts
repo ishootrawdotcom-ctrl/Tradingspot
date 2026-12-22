@@ -50,7 +50,7 @@ export function exportBackup(): void {
 export function validateBackup(raw: unknown): string | null {
     const b = raw as Partial<BackupFile> | null;
     if (!b || b.app !== 'tradingspot' || b.kind !== 'backup' || typeof b.data !== 'object' || b.data === null) {
-        return 'El archivo no es una copia de seguridad de Tradingspot by TPFX.';
+        return tr("File is not a valid Tradingspot backup.", "El archivo no es una copia de seguridad de Tradingspot by TPFX.");
     }
     if (b.workspace !== null && (typeof b.workspace !== 'object' || !Array.isArray((b.workspace as { charts?: unknown }).charts))) {
         return tr("Backup file does not contain a valid chart state.", "La copia de seguridad no contiene un estado de gráficos válido.");
@@ -103,7 +103,7 @@ export function runPendingBootAction(): { message: string; kind: 'success' | 'er
         }
         if (action.kind === 'import') {
             const error = applyBackup(action.backup);
-            return error ? { message: error, kind: 'error' } : { message: 'Copia de seguridad importada.', kind: 'success' };
+            return error ? { message: error, kind: 'error' } : { message: tr("Backup", "Copia de seguridad importada."), kind: 'success' };
         }
     } catch {
         /* fall through */
@@ -146,7 +146,7 @@ function backupMenu(ctx: WidgetContext): void {
     const dlg: Dialog = new Dialog({ title: t("Backup", "Copia de seguridad"), content: body, host: ctx.host, closeOnBackdrop: true, onOpenChange: (o) => !o && setTimeout(() => dlg.destroy(), 300) });
     exportBtn.onclick = () => {
         exportBackup();
-        ctx.toast('Copia de seguridad exportada', 'success');
+        ctx.toast(tr("Backup", "Copia de seguridad exportada"), 'success');
     };
     importBtn.onclick = () => {
         dlg.hide();
@@ -166,7 +166,7 @@ export function registerBackup(): void {
         target: 'topbar',
         icon: 'oc-backup',
         iconOnly: true,
-        label: 'Copia de seguridad (exportar / importar)',
+        label: tr("Backup (export / import)", "Copia de seguridad (exportar / importar)"),
         run: (ctx) => backupMenu(ctx),
     });
 }
