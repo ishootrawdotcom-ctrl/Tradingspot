@@ -102,10 +102,10 @@ class PineEditor {
                 'div.oc-ed-group',
                 {},
                 btn(tr("Run: add or update linked indicator (Ctrl+Enter)", "Ejecutar: agrega o actualiza el indicador vinculado (Ctrl+Enter)"), { icon: 'oc-play', text: tr("Run", "Ejecutar"), cls: 'oc-btn-primary', onClick: () => void this.run(), testid: 'ed-run' }),
-                btn(tr("Add a new instance to the chart", "Agregar una instancia nueva al gráfico"), { icon: 'oc-plus', text: 'Agregar al gráfico', onClick: () => void this.addNew(), testid: 'ed-add' }),
-                btn(tr("Update linked indicator with this code", "Actualizar el indicador vinculado con este código"), { text: 'Actualizar indicador', onClick: () => void this.updateLinked(), testid: 'ed-update' }),
-                btn(tr("Remove linked indicator from chart", "Eliminar del gráfico el indicador vinculado"), { icon: 'oc-trash', text: 'Eliminar del gráfico', onClick: () => this.removeLinked(), testid: 'ed-remove' }),
-                btn(tr("Stop script execution", "Detener la ejecución de scripts de este modo"), { icon: 'oc-stop', text: 'Detener', onClick: () => this.stop(), testid: 'ed-stop' }),
+                btn(tr("Add a new instance to the chart", "Agregar una instancia nueva al gráfico"), { icon: 'oc-plus', text: tr("Add to chart", "Agregar al gráfico"), onClick: () => void this.addNew(), testid: 'ed-add' }),
+                btn(tr("Update linked indicator with this code", "Actualizar el indicador vinculado con este código"), { text: tr("Update indicator", "Actualizar indicador"), onClick: () => void this.updateLinked(), testid: 'ed-update' }),
+                btn(tr("Remove linked indicator from chart", "Eliminar del gráfico el indicador vinculado"), { icon: 'oc-trash', text: tr("Remove from chart", "Eliminar del gráfico"), onClick: () => this.removeLinked(), testid: 'ed-remove' }),
+                btn(tr("Stop script execution", "Detener la ejecución de scripts de este modo"), { icon: 'oc-stop', text: tr("Stop", "Detener"), onClick: () => this.stop(), testid: 'ed-stop' }),
             ),
             h(
                 'div.oc-ed-group',
@@ -522,7 +522,7 @@ class PineEditor {
         if (this.doc.libId && lib.getScript(this.doc.libId)) {
             lib.updateScript(this.doc.libId, { source, language: this.doc.language, name: this.doc.name });
         } else {
-            const name = await promptDialog(this.ctx.host, 'Guardar en «Mis indicadores»', tr("Name", "Nombre"), this.doc.name === 'Mi indicador' ? parseMeta(source).title : this.doc.name);
+            const name = await promptDialog(this.ctx.host, 'Guardar en «Mis indicadores»', tr("Name", "Nombre"), this.doc.name === tr("My Indicator", "Mi indicador") ? parseMeta(source).title : this.doc.name);
             if (!name) return;
             const s = lib.createScript({ name, source, language: this.doc.language, category: parseMeta(source).kind === 'strategy' ? 'Estrategias' : tr("Others", "Otros") });
             this.doc.libId = s.id;

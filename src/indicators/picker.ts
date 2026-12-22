@@ -49,7 +49,7 @@ const ALIASES: Array<{ key: string; type: string; title: string; category: strin
     { key: 'a:DMI', type: 'average-directional-index', title: 'DMI · Índice de movimiento direccional (+DI/−DI/ADX)', category: tr("Trend", "Tendencia"), words: 'DMI directional movement +DI -DI ADX' },
 ];
 
-const CATEGORIES = [t("Favorites", "Favoritos"), 'Todos', 'Medias móviles', 'Tendencia', 'Momentum', 'Volatilidad', 'Bandas y canales', 'Volumen', 'Otros', t("My Indicators", "Mis indicadores"), 'Ejemplos', 'En el gráfico'];
+const CATEGORIES = [t("Favorites", "Favoritos"), tr("All", "Todos"), tr("Moving Averages", "Medias móviles"), tr("Trend", "Tendencia"), tr("Momentum", "Momentum"), tr("Volatility", "Volatilidad"), tr("Bands & Channels", "Bandas y canales"), tr("Volume", "Volumen"), tr("Others", "Otros"), t("My Indicators", "Mis indicadores"), tr("Examples", "Ejemplos"), tr("On chart", "En el gráfico")];
 
 const favorites = (): Set<string> => new Set(load<string[]>('indicatorFavorites', ['n:rsi', 'n:macd', 'n:ema', 'n:bollinger-bands', 'n:volume', 'n:vwap']));
 
