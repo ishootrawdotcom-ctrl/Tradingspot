@@ -1,3 +1,4 @@
+import path from 'node:path';
 import { extraFeeds } from './server/feeds.ts';
 import { defineConfig, type Plugin } from 'vite';
 import { readFileSync } from 'node:fs';
@@ -52,6 +53,14 @@ function velaPinetsWorker(): Plugin {
 }
 
 export default defineConfig({
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+        app: path.resolve(__dirname, 'app.html'),
+      },
+    },
+  },
   base: '/Tradingspot/',
     // macroData: M2 and exchange rates for ECONOMICS:/FX:/FX_IDC: symbols (server/macro.ts).
     plugins: [velaPinetsWorker(), macroData(), extraFeeds()],
