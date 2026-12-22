@@ -62,13 +62,65 @@ function aboutDialog(ctx: WidgetContext): void {
     const body = document.createElement('div');
     body.className = 'oc-about';
     body.innerHTML = `
-    <div class="oc-about-head"><span class="oc-about-logo"></span><div><b>Tradingspot by TPFX</b><small>v${VERSIONS.app} · ${t('free & open access', 'uso personal, gratuito')}</small></div></div>
+    <div class="oc-about-head">
+      <span class="oc-about-logo"></span>
+      <img class="ts-about-wolf" src="/brand/tpfx-wolf.png" alt="TPFX">
+      <div><b>Tradingspot by TPFX</b><small>v${VERSIONS.app} · ${t('free & open access', 'uso personal, gratuito')}</small></div>
+    </div>
     <p>${t(
       'Technical analysis platform. Public live market data from Binance, Coinbase, Hyperliquid and Kraken (no API keys required).',
       'Plataforma de análisis técnico. Datos de mercado públicos de Binance, Coinbase, Hyperliquid y Kraken (sin claves de API).',
-    )}</p>`;
+    )}</p>
+    <div class="ts-creator-card">
+      <img class="ts-creator-avatar" src="/brand/eduardo.jpg" alt="Eduardo Rincón">
+      <div class="ts-creator-info">
+        <div class="ts-creator-name">Eduardo Rincón <span class="ts-badge">TPFX</span></div>
+        <div class="ts-creator-role">${t('Trader & Founder · Team Profits FX', 'Trader y Fundador · Team Profits FX')}</div>
+        <p class="ts-creator-bio">${t(
+          'Welcome to my free trading platform. Built so every trader can analyze Nasdaq, Forex, Crypto & Commodities with zero limits.',
+          'Bienvenido a mi plataforma gratuita. Creada para que cualquier trader analice Nasdaq, Forex, Cripto y Commodities sin límites.',
+        )}</p>
+      </div>
+    </div>
+    <div class="ts-community-actions">
+      <a class="ts-cta-btn ts-cta-tg" href="https://t.me/+dJBq3jsXzpI4Mjkx" target="_blank" rel="noopener noreferrer">${t('Join Free Telegram Community', 'Unirme al Telegram Gratis')}</a>
+      <a class="ts-cta-btn ts-cta-web" href="https://www.teamprofitsfx.com" target="_blank" rel="noopener noreferrer">www.teamprofitsfx.com</a>
+    </div>`;
     const dlg = new Dialog({ title: t("About Tradingspot by TPFX", "Acerca de Tradingspot by TPFX"), content: body, host: ctx.host, closeOnBackdrop: true, onOpenChange: (o) => !o && setTimeout(() => dlg.destroy(), 300) });
     dlg.show();
+}
+
+function communityDialog(ctx: WidgetContext): void {
+  const body = document.createElement('div');
+  body.className = 'oc-about';
+  body.innerHTML = `
+    <div class="oc-about-head">
+      <img class="ts-about-wolf" src="/brand/tpfx-wolf.png" alt="TPFX">
+      <div><b>${t('Free Trading Community · TPFX', 'Comunidad Gratuita de Trading · TPFX')}</b><small>Tradingspot by TPFX</small></div>
+    </div>
+    <div class="ts-creator-card">
+      <img class="ts-creator-avatar" src="/brand/eduardo.jpg" alt="Eduardo Rincón">
+      <div class="ts-creator-info">
+        <div class="ts-creator-name">Eduardo Rincón <span class="ts-badge">TPFX</span></div>
+        <div class="ts-creator-role">${t('Trader & Founder · Team Profits FX', 'Trader y Fundador · Team Profits FX')}</div>
+        <p class="ts-creator-bio">${t(
+          'Welcome to my free trading platform. Built so every trader can analyze Nasdaq, Forex, Crypto & Commodities with zero limits.',
+          'Bienvenido a mi plataforma gratuita. Creada para que cualquier trader analice Nasdaq, Forex, Cripto y Commodities sin límites.',
+        )}</p>
+      </div>
+    </div>
+    <div class="ts-community-actions">
+      <a class="ts-cta-btn ts-cta-tg" href="https://t.me/+dJBq3jsXzpI4Mjkx" target="_blank" rel="noopener noreferrer">${t('Join Free Telegram Community', 'Unirme al Telegram Gratis')}</a>
+      <a class="ts-cta-btn ts-cta-web" href="https://www.teamprofitsfx.com" target="_blank" rel="noopener noreferrer">www.teamprofitsfx.com</a>
+    </div>`;
+  const dlg = new Dialog({
+    title: t('Free Community & Creator', 'Comunidad Gratuita y Creador'),
+    content: body,
+    host: ctx.host,
+    closeOnBackdrop: true,
+    onOpenChange: (o) => !o && setTimeout(() => dlg.destroy(), 300),
+  });
+  dlg.show();
 }
 
 export function registerThemeActions(): void {
@@ -82,7 +134,14 @@ export function registerThemeActions(): void {
         run: (ctx) => aboutDialog(ctx),
     });
     registerWidgetAction({
-        id: 'ts.lang',
+        id: 'ts.community',
+    target: 'topbar',
+    icon: 'ts-community',
+    label: t('Free Community', 'Comunidad Gratis'),
+    run: (ctx) => communityDialog(ctx),
+  });
+  registerWidgetAction({
+    id: 'ts.lang',
     target: 'topbar',
     icon: 'ts-lang',
     label: getLang() === 'es' ? 'ES' : 'EN',

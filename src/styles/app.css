@@ -1032,3 +1032,21 @@ html[data-oc-theme='light'] .vela-widget-topbar [data-action-id='oc.brand'] {
 .vela-watermark > .oc-wm-logo:has(+ span[hidden]) {
     display: none;
 }
+
+/* Tradingspot by TPFX Community & Brand */
+.ts-splash-logos { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.ts-splash-wolf { height: 74px; width: auto; object-fit: contain; filter: drop-shadow(0 4px 14px rgba(212,175,55,0.28)); }
+.ts-topbar-wolf { height: 18px; width: auto; margin-left: 6px; object-fit: contain; vertical-align: middle; }
+.ts-about-wolf { height: 34px; width: auto; object-fit: contain; flex-shrink: 0; }
+.ts-wm-wolf { height: 26px; width: auto; margin-left: 10px; opacity: 0.22; pointer-events: none; vertical-align: middle; display: inline-block; }
+.ts-creator-card { display: flex; gap: 14px; align-items: center; margin-top: 14px; padding: 12px; border-radius: 10px; background: rgba(127, 140, 160, 0.10); border: 1px solid rgba(127, 140, 160, 0.20); }
+.ts-creator-avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: top center; border: 2px solid #51dfc5; flex-shrink: 0; }
+.ts-creator-name { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+.ts-badge { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: rgba(212, 175, 55, 0.2); color: #e6c15a; }
+.ts-creator-role { font-size: 12px; opacity: 0.78; margin: 2px 0 6px; }
+.ts-creator-bio { font-size: 12.5px; line-height: 1.45; margin: 0; opacity: 0.92; }
+.ts-community-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.ts-cta-btn { flex: 1; min-width: 170px; text-align: center; padding: 9px 12px; border-radius: 8px; font-weight: 600; font-size: 13px; text-decoration: none; transition: opacity .15s; }
+.ts-cta-btn:hover { opacity: 0.88; }
+.ts-cta-tg { background: #229ED9; color: #ffffff; }
+.ts-cta-web { background: #51dfc5; color: #0b0e14; }

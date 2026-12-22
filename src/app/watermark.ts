@@ -16,6 +16,13 @@ function decorate(mark: Element): void {
     if (!svg) return;
     svg.classList.add(LOGO_CLASS);
     mark.prepend(svg);
+  if (!mark.querySelector('.ts-wm-wolf')) {
+    const wolf = document.createElement('img');
+    wolf.src = '/brand/tpfx-wolf.png';
+    wolf.alt = 'TPFX';
+    wolf.className = 'ts-wm-wolf';
+    svg.after(wolf);
+  }
 }
 
 export function registerWatermarkLogo(): void {
