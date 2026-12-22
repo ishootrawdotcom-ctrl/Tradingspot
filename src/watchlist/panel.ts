@@ -181,7 +181,7 @@ export function registerWatchlistPanel(): void {
                     const chg = h('span.oc-chg');
                     const dot = h('span.oc-dot');
                     const fav = favs.has(sym);
-                    const star = btn(fav ? 'Quitar de favoritos' : 'Favorito', { icon: fav ? 'oc-star-fill' : 'oc-star', cls: 'oc-star' + (fav ? ' on' : '') });
+                    const star = btn(fav ? tr("Remove from favorites", "Quitar de favoritos") : 'Favorito', { icon: fav ? 'oc-star-fill' : 'oc-star', cls: 'oc-star' + (fav ? ' on' : '') });
                     star.onclick = (e) => {
                         e.stopPropagation();
                         store.toggleFavorite(sym);

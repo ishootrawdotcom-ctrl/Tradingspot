@@ -40,11 +40,11 @@ class ReplayStrip {
             h('b.oc-replay-title', { text: 'Bar Replay' }),
             btn(tr("Click on the chart to pick the start bar", "Haz clic en el gráfico para elegir la vela de inicio"), { text: 'Elegir vela', cls: 'oc-btn-primary', testid: 'replay-pick', onClick: () => this.pickBar() }),
             this.dateInput,
-            btn('Iniciar desde la fecha', { text: 'Ir a fecha', onClick: () => void this.startFromDate() }),
+            btn('Iniciar desde la fecha', { text: tr("Go to date", "Ir a fecha"), onClick: () => void this.startFromDate() }),
             this.playBtn,
-            btn('Avanzar una vela', { icon: 'oc-step', text: 'Paso', testid: 'replay-step', onClick: () => this.step() }),
+            btn('Avanzar una vela', { icon: 'oc-step', text: tr("Step", "Paso"), testid: 'replay-step', onClick: () => this.step() }),
             this.speedSel,
-            btn('Salir del replay y volver al tiempo real', { icon: 'oc-stop', text: 'Salir', testid: 'replay-exit', onClick: () => this.exit() }),
+            btn('Salir del replay y volver al tiempo real', { icon: 'oc-stop', text: tr("Exit", "Salir"), testid: 'replay-exit', onClick: () => this.exit() }),
             this.status,
         );
     }

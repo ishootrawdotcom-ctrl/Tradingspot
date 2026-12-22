@@ -524,7 +524,7 @@ class PineEditor {
         } else {
             const name = await promptDialog(this.ctx.host, 'Guardar en «Mis indicadores»', tr("Name", "Nombre"), this.doc.name === 'Mi indicador' ? parseMeta(source).title : this.doc.name);
             if (!name) return;
-            const s = lib.createScript({ name, source, language: this.doc.language, category: parseMeta(source).kind === 'strategy' ? 'Estrategias' : 'Otros' });
+            const s = lib.createScript({ name, source, language: this.doc.language, category: parseMeta(source).kind === 'strategy' ? 'Estrategias' : tr("Others", "Otros") });
             this.doc.libId = s.id;
             this.doc.name = s.name;
         }

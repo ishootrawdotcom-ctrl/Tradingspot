@@ -90,7 +90,7 @@ export function registerLibraryPanel(): void {
                     btn(tr("New PineTS (JavaScript) indicator", "Nuevo indicador PineTS (JavaScript)"), { icon: 'oc-plus', text: 'JS', onClick: () => void editor()?.newDoc('pinets-js') }),
                     btn('Importar archivos .pine / .js / .json', { text: t("Import", "Importar"), onClick: () => void importFiles() }),
                     btn('Exportar toda la biblioteca (.json)', { text: t("Export", "Exportar"), onClick: () => downloadText(`mis-indicadores-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ app: 'tradingspot', kind: 'library', scripts: lib.exportLibrary() }, null, 2), 'application/json') }),
-                    btn('Volver a agregar los ejemplos que falten', { text: 'Ejemplos', onClick: () => {
+                    btn('Volver a agregar los ejemplos que falten', { text: tr("Examples", "Ejemplos"), onClick: () => {
                         const n = lib.seedExamples();
                         ctx.toast(n ? `${n} ejemplos restaurados` : 'Ya están todos los ejemplos', 'info');
                     } }),
@@ -133,7 +133,7 @@ export function registerLibraryPanel(): void {
                     return;
                 }
                 for (const s of items) {
-                    const star = btn(s.favorite ? 'Quitar de favoritos' : 'Marcar como favorito', { icon: s.favorite ? 'oc-star-fill' : 'oc-star', cls: 'oc-star' + (s.favorite ? ' on' : ''), onClick: () => lib.updateScript(s.id, { favorite: !s.favorite }) });
+                    const star = btn(s.favorite ? tr("Remove from favorites", "Quitar de favoritos") : 'Marcar como favorito', { icon: s.favorite ? 'oc-star-fill' : 'oc-star', cls: 'oc-star' + (s.favorite ? ' on' : ''), onClick: () => lib.updateScript(s.id, { favorite: !s.favorite }) });
                     const row = h(
                         'div.oc-lib-row',
                         { 'data-testid': 'lib-row', 'data-name': s.name },

@@ -18,12 +18,12 @@ type Entry =
 
 const CATEGORY_OF: Record<string, string> = {};
 const put = (cat: string, types: string[]): void => types.forEach((t) => (CATEGORY_OF[t] = cat));
-put('Medias móviles', ['sma', 'ema', 'moving-average', 'rma', 'zlema', 'vidya', 'lsma', 'ma-cross', 'ema-cross', 'ma-with-ema-cross', 'moving-average-double', 'moving-average-triple', 'moving-average-multiple', 'guppy-multiple-moving-average']);
-put('Tendencia', ['supertrend', 'ichimoku-cloud', 'parabolic-sar', 'average-directional-index', 'aroon', 'vortex-indicator', 'trend-strength-index', 'chop-zone', 'williams-alligator', 'gator-oscillator', 'chandelier-exit', 'chande-kroll-stop', 'zigzag', 'linear-regression-slope', 'choppiness-index']);
-put('Momentum', ['rsi', 'stochastic', 'stochastic-rsi', 'macd', 'ppo', 'awesome-oscillator', 'accelerator-oscillator', 'commodity-channel-index', 'williams-percent-r', 'chande-momentum-oscillator', 'connors-rsi', 'fisher-transform', 'trix', 'true-strength-index', 'smi-ergodic', 'schaff-trend-cycle', 'know-sure-thing', 'coppock-curve', 'detrended-price-oscillator', 'rate-of-change', 'momentum', 'ultimate-oscillator', 'relative-vigor-index', 'balance-of-power', 'elder-ray', 'ttm-squeeze', 'accumulative-swing-index', 'rank-correlation-index']);
-put('Volatilidad', ['average-true-range', 'historical-volatility', 'volatility-close-to-close', 'volatility-ohlc', 'volatility-zero-trend', 'chaikin-volatility', 'mass-index', 'standard-deviation', 'standard-error', 'ulcer-index', 'relative-volatility-index', 'volatility-index', 'bandwidth', 'percent-b']);
-put('Bandas y canales', ['bollinger-bands', 'keltner-channels', 'donchian-channels', 'moving-average-channel', 'standard-error-bands', 'ma-envelope']);
-put('Volumen', ['volume', 'vpvr', 'vwap', 'on-balance-volume', 'net-volume', 'accumulation-distribution', 'chaikin-money-flow', 'chaikin-oscillator', 'ease-of-movement', 'force-index', 'klinger-oscillator', 'money-flow-index', 'negative-volume-index', 'positive-volume-index', 'price-volume-trend', 'volume-oscillator', 'pvo', 'volume-flow-indicator', 'intraday-intensity']);
+put(tr("Moving Averages", "Medias móviles"), ['sma', 'ema', 'moving-average', 'rma', 'zlema', 'vidya', 'lsma', 'ma-cross', 'ema-cross', 'ma-with-ema-cross', 'moving-average-double', 'moving-average-triple', 'moving-average-multiple', 'guppy-multiple-moving-average']);
+put(tr("Trend", "Tendencia"), ['supertrend', 'ichimoku-cloud', 'parabolic-sar', 'average-directional-index', 'aroon', 'vortex-indicator', 'trend-strength-index', 'chop-zone', 'williams-alligator', 'gator-oscillator', 'chandelier-exit', 'chande-kroll-stop', 'zigzag', 'linear-regression-slope', 'choppiness-index']);
+put(tr("Momentum", "Momentum"), ['rsi', 'stochastic', 'stochastic-rsi', 'macd', 'ppo', 'awesome-oscillator', 'accelerator-oscillator', 'commodity-channel-index', 'williams-percent-r', 'chande-momentum-oscillator', 'connors-rsi', 'fisher-transform', 'trix', 'true-strength-index', 'smi-ergodic', 'schaff-trend-cycle', 'know-sure-thing', 'coppock-curve', 'detrended-price-oscillator', 'rate-of-change', 'momentum', 'ultimate-oscillator', 'relative-vigor-index', 'balance-of-power', 'elder-ray', 'ttm-squeeze', 'accumulative-swing-index', 'rank-correlation-index']);
+put(tr("Volatility", "Volatilidad"), ['average-true-range', 'historical-volatility', 'volatility-close-to-close', 'volatility-ohlc', 'volatility-zero-trend', 'chaikin-volatility', 'mass-index', 'standard-deviation', 'standard-error', 'ulcer-index', 'relative-volatility-index', 'volatility-index', 'bandwidth', 'percent-b']);
+put(tr("Bands & Channels", "Bandas y canales"), ['bollinger-bands', 'keltner-channels', 'donchian-channels', 'moving-average-channel', 'standard-error-bands', 'ma-envelope']);
+put(tr("Volume", "Volumen"), ['volume', 'vpvr', 'vwap', 'on-balance-volume', 'net-volume', 'accumulation-distribution', 'chaikin-money-flow', 'chaikin-oscillator', 'ease-of-movement', 'force-index', 'klinger-oscillator', 'money-flow-index', 'negative-volume-index', 'positive-volume-index', 'price-volume-trend', 'volume-oscillator', 'pvo', 'volume-flow-indicator', 'intraday-intensity']);
 
 const ACRONYMS: Record<string, string> = {
     sma: 'SMA MA simple', ema: 'EMA exponencial', rma: 'RMA SMMA Wilder', 'moving-average': 'MA media móvil WMA HMA VWMA DEMA TEMA ALMA KAMA LSMA',
@@ -62,7 +62,7 @@ async function entries(ctx: WidgetContext): Promise<Entry[]> {
         kind: 'native',
         type: n.type,
         title: n.title,
-        category: CATEGORY_OF[n.type] ?? 'Otros',
+        category: CATEGORY_OF[n.type] ?? tr("Others", "Otros"),
         words: `${n.title} ${n.type.replace(/-/g, ' ')} ${ACRONYMS[n.type] ?? ''}`.toLowerCase(),
     }));
     for (const a of ALIASES) out.push({ ...a, kind: 'native', words: `${a.title} ${a.words}`.toLowerCase() });
@@ -111,7 +111,7 @@ export async function openIndicatorPicker(ctx: WidgetContext): Promise<void> {
                 return e.kind === 'native';
             case t("My Indicators", "Mis indicadores"):
                 return e.kind === 'script' && !e.example;
-            case 'Ejemplos':
+            case tr("Examples", "Ejemplos"):
                 return e.kind === 'script' && e.example;
             default:
                 return e.kind === 'native' && e.category === category;
@@ -150,7 +150,7 @@ export async function openIndicatorPicker(ctx: WidgetContext): Promise<void> {
     const paint = (): void => {
         paintCats();
         list.replaceChildren();
-        if (!query && category === 'En el gráfico') return paintOnChart();
+        if (!query && category === tr("On chart", "En el gráfico")) return paintOnChart();
         const items = all.filter(visible);
         if (!items.length) {
             list.append(h('div.oc-empty', { text: category === t("Favorites", "Favoritos") && !query ? 'Marca indicadores con ★ para verlos aquí.' : 'Sin resultados.' }));
