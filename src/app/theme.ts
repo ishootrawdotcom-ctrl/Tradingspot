@@ -137,10 +137,7 @@ export function registerThemeActions(): void {
     registerWidgetAction({
         id: 'ts.auth',
     target: 'topbar',
-    label: (() => {
-      const u = getCurrentUser();
-      return u ? u.name.split(' ')[0]! : (isGuestMode() ? t('Guest Mode', 'Modo Invitado') : t('Log In', 'Iniciar Sesión'));
-    })(),
+    label: getCurrentUser() ? getCurrentUser()!.name.split(' ')[0]! : t('Log In', 'Entrar'),
     run: () => {
       if (getCurrentUser()) showUserAccountModal();
       else showAuthModal(true);
