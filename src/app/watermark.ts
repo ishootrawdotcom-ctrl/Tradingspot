@@ -4,7 +4,7 @@
 // `currentColor`, so it takes the watermark's own color and faintness: white on the dark
 // theme, black on the light one (the brandbook's versions). Vela's PNG export draws the
 // watermark's inline SVG shapes too, so the logo is also in screenshots.
-import LOGO from '.../brand/horizontal.svg?raw';
+import LOGO from '../brand/horizontal.svg?raw';
 
 const LOGO_CLASS = 'oc-wm-logo';
 
