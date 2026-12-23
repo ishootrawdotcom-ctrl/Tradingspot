@@ -99,7 +99,7 @@ export class KrakenProvider implements DataProvider {
     const spec = mapTimeframe(timeframe);
     const qp = new URLSearchParams({ pair: ticker.trim().toUpperCase(), interval: String(spec.interval) });
     if (range.from != null) qp.set('since', String(Math.floor(range.from / 1000)));
-    let res = await fetch('/api/kraken/ohlc?' + qp.toString());
+    let res = await fetch('https://api.kraken.com/0/public/OHLC?' + qp.toString());
     if (!res.ok) {
       const kr = await fetch('https://api.kraken.com/0/public/OHLC?' + qp.toString());
       if (!kr.ok) return [];
